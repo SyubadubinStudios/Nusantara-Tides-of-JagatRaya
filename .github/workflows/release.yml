@@ -1,0 +1,45 @@
+name: Build & Release Nusantara Multi-Platform
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore, Build & Test
+        run: |
+          dotnet restore Nusantara.JagatRaya.slnx
+          dotnet build Nusantara.JagatRaya.slnx -c Release --no-restore
+          dotnet test Nusantara.JagatRaya.slnx -c Release --no-build
+
+  package-release:
+    needs: build-and-test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build Multi-Platform Installers
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $ver = if ($tag.StartsWith("v")) { $tag.Substring(1) } else { "2.0.0" }
+          ./scripts/build-releases.ps1 -Version $ver
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: dist/*

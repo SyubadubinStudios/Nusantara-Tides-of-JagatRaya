@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Nusantara.Desktop</RootNamespace>
+    <AssemblyName>Nusantara.Desktop</AssemblyName>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Blitz.Net.Avalonia" Version="1.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Nusantara.Core\Nusantara.Core.csproj" />
+    <ProjectReference Include="..\Nusantara.Audio\Nusantara.Audio.csproj" />
+    <ProjectReference Include="..\Nusantara.Rendering\Nusantara.Rendering.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\assets\art\**\*" Link="assets\art\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\assets\art')" />
+  </ItemGroup>
+</Project>

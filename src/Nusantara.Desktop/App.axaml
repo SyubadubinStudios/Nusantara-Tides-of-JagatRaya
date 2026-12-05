@@ -1,0 +1,139 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Nusantara.Desktop.App"
+             RequestedThemeVariant="Dark">
+  <Application.Resources>
+    <!-- Nusantara Royal Majapahit & Keraton Lontar Color Tokens -->
+    <Color x:Key="ObsidianLacquer">#100C08</Color>
+    <Color x:Key="CarvedTeak">#1C150F</Color>
+    <Color x:Key="TeakElevated">#271E15</Color>
+    <Color x:Key="SuryaGold">#E2AD42</Color>
+    <Color x:Key="SuryaGoldBright">#F7CE72</Color>
+    <Color x:Key="SuryaGoldDim">#7C5D24</Color>
+    <Color x:Key="LontarIvory">#F0E6D2</Color>
+    <Color x:Key="LontarMuted">#B5A58B</Color>
+    <Color x:Key="LautJade">#24B89B</Color>
+    <Color x:Key="CandiVermilion">#C9412E</Color>
+    <Color x:Key="RetakanViolet">#A864FF</Color>
+
+    <SolidColorBrush x:Key="ObsidianBrush" Color="{StaticResource ObsidianLacquer}"/>
+    <SolidColorBrush x:Key="TeakBrush" Color="{StaticResource CarvedTeak}"/>
+    <SolidColorBrush x:Key="TeakElevatedBrush" Color="{StaticResource TeakElevated}"/>
+    <SolidColorBrush x:Key="GoldBrush" Color="{StaticResource SuryaGold}"/>
+    <SolidColorBrush x:Key="GoldBrightBrush" Color="{StaticResource SuryaGoldBright}"/>
+    <SolidColorBrush x:Key="GoldDimBrush" Color="{StaticResource SuryaGoldDim}"/>
+    <SolidColorBrush x:Key="IvoryBrush" Color="{StaticResource LontarIvory}"/>
+    <SolidColorBrush x:Key="MutedBrush" Color="{StaticResource LontarMuted}"/>
+    <SolidColorBrush x:Key="JadeBrush" Color="{StaticResource LautJade}"/>
+    <SolidColorBrush x:Key="VermilionBrush" Color="{StaticResource CandiVermilion}"/>
+    <SolidColorBrush x:Key="VioletBrush" Color="{StaticResource RetakanViolet}"/>
+
+    <FontFamily x:Key="DisplayFont">Georgia, Palatino Linotype, Times New Roman</FontFamily>
+    <FontFamily x:Key="UiFont">Segoe UI Variable Text, Segoe UI, sans-serif</FontFamily>
+    <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas, monospace</FontFamily>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme />
+
+    <!-- Default Window & Typography -->
+    <Style Selector="Window">
+      <Setter Property="Background" Value="{StaticResource ObsidianBrush}"/>
+      <Setter Property="Foreground" Value="{StaticResource IvoryBrush}"/>
+      <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+    </Style>
+
+    <!-- Double-Bezel Carved Teak Outer Frame -->
+    <Style Selector="Border.bezel-outer">
+      <Setter Property="Background" Value="#D915100B"/>
+      <Setter Property="BorderBrush" Value="#887C5D24"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="12"/>
+      <Setter Property="Padding" Value="4"/>
+    </Style>
+
+    <Style Selector="Border.bezel-inner">
+      <Setter Property="Background" Value="#F01C150F"/>
+      <Setter Property="BorderBrush" Value="#55E2AD42"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="12"/>
+    </Style>
+
+    <!-- Primary Royal War-Banner CTA Button -->
+    <Style Selector="Button.royal-cta">
+      <Setter Property="Background">
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+          <GradientStop Color="#C9412E" Offset="0"/>
+          <GradientStop Color="#8F261A" Offset="1"/>
+        </LinearGradientBrush>
+      </Setter>
+      <Setter Property="Foreground" Value="{StaticResource IvoryBrush}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}"/>
+      <Setter Property="BorderThickness" Value="1.5"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="22,12"/>
+      <Setter Property="FontFamily" Value="{StaticResource DisplayFont}"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.royal-cta:pointerover /template/ ContentPresenter">
+      <Setter Property="Background">
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+          <GradientStop Color="#DF4E38" Offset="0"/>
+          <GradientStop Color="#A83020" Offset="1"/>
+        </LinearGradientBrush>
+      </Setter>
+      <Setter Property="BorderBrush" Value="{StaticResource GoldBrightBrush}"/>
+    </Style>
+
+    <!-- Secondary Engraved Teak Button -->
+    <Style Selector="Button.teak-btn">
+      <Setter Property="Background" Value="#CC221912"/>
+      <Setter Property="Foreground" Value="{StaticResource IvoryBrush}"/>
+      <Setter Property="BorderBrush" Value="#997C5D24"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="7"/>
+      <Setter Property="Padding" Value="16,10"/>
+      <Setter Property="FontSize" Value="13.5"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.teak-btn:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#EE332518"/>
+      <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}"/>
+    </Style>
+
+    <!-- Tactical Command Card Tile Button -->
+    <Style Selector="Button.cmd-tile">
+      <Setter Property="Background" Value="#EB231A12"/>
+      <Setter Property="Foreground" Value="{StaticResource IvoryBrush}"/>
+      <Setter Property="BorderBrush" Value="#AA7C5D24"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="Padding" Value="6,5"/>
+      <Setter Property="MinHeight" Value="42"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="VerticalAlignment" Value="Stretch"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.cmd-tile:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#FF38291A"/>
+      <Setter Property="BorderBrush" Value="{StaticResource GoldBrightBrush}"/>
+    </Style>
+
+    <!-- Pill Tag / Chip -->
+    <Style Selector="Border.eyebrow">
+      <Setter Property="Background" Value="#AA271E15"/>
+      <Setter Property="BorderBrush" Value="#99E2AD42"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="99"/>
+      <Setter Property="Padding" Value="10,3"/>
+    </Style>
+  </Application.Styles>
+</Application>
