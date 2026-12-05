@@ -6,6 +6,7 @@ using Blitz.Net.Avalonia;
 using Nusantara.Core.Data;
 using Nusantara.Core.Localization;
 using Nusantara.Core.Simulation;
+using Nusantara.Core.World;
 using Nusantara.Desktop.Controls;
 using Nusantara.Desktop.Services;
 using Nusantara.Rendering;
@@ -38,19 +39,27 @@ public sealed class GameHudView : UserControl
     private readonly Button _btnMute = new() { Classes = { "teak-btn" } };
     private readonly Button _btnLang = new() { Classes = { "teak-btn" } };
 
-    // Top-Right Objective & Event Feed
+    // Top-Right Objective & Event Feed + Warcraft III Top-Center Celestial Dial & Top-Left Hero Quick-Select Column
     private readonly TextBlock _objectiveText = new();
     private readonly StackPanel _eventFeed = new() { Spacing = 3 };
+    private readonly StackPanel _heroQuickBar = new() { Spacing = 7 };
+    private readonly Border _celestialOrb = new();
+    private readonly TextBlock _celestialGlyph = new();
+    private readonly TextBlock _celestialTimeTag = new();
 
-    // Bottom-Center Selection Inspector
+    // Bottom-Center Selection Inspector + Warcraft III 2x3 Pusaka Inventory Grid
     private readonly Image _selPortrait = new() { Width = 78, Height = 78, Stretch = Stretch.UniformToFill };
+    private readonly TextBlock _selPortraitHp = new();
+    private readonly TextBlock _selPortraitMp = new();
     private readonly TextBlock _selName = new();
     private readonly TextBlock _selSubtitle = new();
     private readonly TextBlock _selStats = new();
     private readonly ProgressBar _selHpBar = new() { Height = 9, Minimum = 0, Maximum = 100 };
     private readonly ProgressBar _selManaOrXpBar = new() { Height = 6, Minimum = 0, Maximum = 100 };
-    private readonly TextBlock _selArtifactsText = new();
-    private readonly Button _btnOpenSkillTree = new() { Classes = { "royal-cta" }, Padding = new Thickness(12, 5), FontSize = 11.5 };
+    private readonly Border _pusakaGridContainer = new() { IsVisible = false };
+    private readonly Border[] _pusakaSlots = new Border[6];
+    private readonly TextBlock[] _pusakaSlotIcons = new TextBlock[6];
+    private readonly Button _btnOpenSkillTree = new() { Classes = { "royal-cta" }, Padding = new Thickness(10, 4), FontSize = 11 };
     private readonly WrapPanel _multiSelectPanel = new();
 
     // Bottom-Right 3x4 Command Card
@@ -226,13 +235,81 @@ public sealed class GameHudView : UserControl
         Grid.SetRow(topBar, 0);
         hudGrid.Children.Add(topBar);
 
-        // ---- MIDDLE ROW: Floating Top-Right Mission & Chronicle Card (keeps center 100% open!) ----
+        // ---- MIDDLE ROW: Warcraft III Top-Left Hero Quick-Select Column, Top-Center Sun/Moon Celestial Dial & Top-Right Chronicle ----
+        var midOverlay = new Grid();
+
+        // 1. Top-Left Friendly Hero Quick-Select Column (exact ref1/ref2/ref4 layout!)
+        _heroQuickBar.HorizontalAlignment = HorizontalAlignment.Left;
+        _heroQuickBar.VerticalAlignment = VerticalAlignment.Top;
+        _heroQuickBar.Margin = new Thickness(12, 10, 0, 0);
+        midOverlay.Children.Add(_heroQuickBar);
+
+        // 2. Top-Center Ornate Sun/Moon Celestial Day-Night Clock Medallion (exact Warcraft III signature!)
+        var clockBtn = new Button
+        {
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Top,
+            Margin = new Thickness(0, -4, 0, 0),
+            Padding = new Thickness(0),
+            Background = Brushes.Transparent,
+            BorderThickness = new Thickness(0),
+            Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Hand)
+        };
+        ToolTip.SetTip(clockBtn, "Jam Surya & Rembulan — Klik untuk ubah Siang / Malam");
+        clockBtn.Click += (_, _) =>
+        {
+            if (Game is { } g) g.World.Environment.TimeOfDay = g.World.Environment.IsNight ? 0.50f : 0.90f;
+            SyncHud(false);
+        };
+
+        var clockHolder = new Border
+        {
+            Background = Brush.Parse("#EE1A120B"),
+            BorderBrush = Brush.Parse("#E2AD42"),
+            BorderThickness = new Thickness(2.2),
+            CornerRadius = new CornerRadius(0, 0, 34, 34),
+            Padding = new Thickness(12, 4, 12, 6),
+            Child = new StackPanel
+            {
+                HorizontalAlignment = HorizontalAlignment.Center,
+                Spacing = 2,
+                Children =
+                {
+                    new Border
+                    {
+                        Width = 44,
+                        Height = 44,
+                        CornerRadius = new CornerRadius(22),
+                        BorderBrush = Brush.Parse("#F7CE72"),
+                        BorderThickness = new Thickness(2),
+                        Padding = new Thickness(2),
+                        Background = Brush.Parse("#140E0A"),
+                        Child = _celestialOrb
+                    },
+                    _celestialTimeTag
+                }
+            }
+        };
+        _celestialOrb.CornerRadius = new CornerRadius(20);
+        _celestialOrb.Child = _celestialGlyph;
+        _celestialGlyph.FontSize = 20;
+        _celestialGlyph.HorizontalAlignment = HorizontalAlignment.Center;
+        _celestialGlyph.VerticalAlignment = VerticalAlignment.Center;
+        _celestialTimeTag.FontFamily = new FontFamily("Georgia");
+        _celestialTimeTag.FontSize = 9.5;
+        _celestialTimeTag.FontWeight = FontWeight.Bold;
+        _celestialTimeTag.Foreground = Brush.Parse("#F7CE72");
+        _celestialTimeTag.HorizontalAlignment = HorizontalAlignment.Center;
+        clockBtn.Content = clockHolder;
+        midOverlay.Children.Add(clockBtn);
+
+        // 3. Top-Right Mission & Chronicle Card
         var missionCard = new Border
         {
             HorizontalAlignment = HorizontalAlignment.Right,
             VerticalAlignment = VerticalAlignment.Top,
             Margin = new Thickness(0, 10, 12, 0),
-            Width = 280,
+            Width = 276,
             Background = Brush.Parse("#CC16100B"),
             BorderBrush = Brush.Parse("#88E2AD42"),
             BorderThickness = new Thickness(1),
@@ -257,8 +334,10 @@ public sealed class GameHudView : UserControl
         mStack.Children.Add(new Border { Height = 1, Background = Brush.Parse("#44E2AD42"), Margin = new Thickness(0, 2) });
         mStack.Children.Add(_eventFeed);
         missionCard.Child = mStack;
-        Grid.SetRow(missionCard, 1);
-        hudGrid.Children.Add(missionCard);
+        midOverlay.Children.Add(missionCard);
+
+        Grid.SetRow(midOverlay, 1);
+        hudGrid.Children.Add(midOverlay);
 
         // ---- BOTTOM ROYAL 3-ZONE COMMAND DOCK ----
         var bottomDock = new Border
@@ -313,29 +392,46 @@ public sealed class GameHudView : UserControl
         Grid.SetColumn(mapZone, 0);
         dockGrid.Children.Add(mapZone);
 
-        // ZONE 2: Center Selection, Hero Portrait, Stats, Artifacts & Multi-Select
+        // ZONE 2: Warcraft III Center Selection Portrait (w/ HP & MP beneath), Stats, XP Bar & 2x3 Pusaka Inventory Grid!
         var selOuter = new Border { Classes = { "bezel-outer" }, Padding = new Thickness(3) };
-        var selInner = new Border { Classes = { "bezel-inner" }, Padding = new Thickness(12, 8) };
-        var selGrid = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,12,*") };
+        var selInner = new Border { Classes = { "bezel-inner" }, Padding = new Thickness(10, 7) };
+        var selGrid = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,10,*,10,Auto") };
 
+        // Portrait + Warcraft III HP/MP numbers underneath
+        var portraitCol = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center };
         var pBox = new Border
         {
             Width = 82, Height = 82,
             CornerRadius = new CornerRadius(8),
             BorderBrush = Brush.Parse("#E2AD42"),
-            BorderThickness = new Thickness(1.5),
+            BorderThickness = new Thickness(2),
             Background = Brush.Parse("#100C08"),
             ClipToBounds = true,
-            VerticalAlignment = VerticalAlignment.Center,
             Child = _selPortrait
         };
-        Grid.SetColumn(pBox, 0);
-        selGrid.Children.Add(pBox);
+        _selPortraitHp.FontFamily = new FontFamily("Cascadia Mono, Consolas");
+        _selPortraitHp.FontSize = 10.5;
+        _selPortraitHp.FontWeight = FontWeight.Bold;
+        _selPortraitHp.Foreground = Brush.Parse("#5AF28B");
+        _selPortraitHp.HorizontalAlignment = HorizontalAlignment.Center;
 
+        _selPortraitMp.FontFamily = new FontFamily("Cascadia Mono, Consolas");
+        _selPortraitMp.FontSize = 10;
+        _selPortraitMp.FontWeight = FontWeight.Bold;
+        _selPortraitMp.Foreground = Brush.Parse("#74C2FF");
+        _selPortraitMp.HorizontalAlignment = HorizontalAlignment.Center;
+
+        portraitCol.Children.Add(pBox);
+        portraitCol.Children.Add(_selPortraitHp);
+        portraitCol.Children.Add(_selPortraitMp);
+        Grid.SetColumn(portraitCol, 0);
+        selGrid.Children.Add(portraitCol);
+
+        // Middle Stats & XP Inspector
         var selInfo = new StackPanel { Spacing = 4, VerticalAlignment = VerticalAlignment.Center };
-        var nameRow = new Grid { ColumnDefinitions = new ColumnDefinitions("*,8,Auto") };
+        var nameRow = new Grid { ColumnDefinitions = new ColumnDefinitions("*,6,Auto") };
         _selName.FontFamily = new FontFamily("Georgia");
-        _selName.FontSize = 15;
+        _selName.FontSize = 14.5;
         _selName.FontWeight = FontWeight.Bold;
         _selName.TextTrimming = TextTrimming.CharacterEllipsis;
         _selName.VerticalAlignment = VerticalAlignment.Center;
@@ -350,7 +446,7 @@ public sealed class GameHudView : UserControl
         nameRow.Children.Add(_btnOpenSkillTree);
         selInfo.Children.Add(nameRow);
 
-        _selSubtitle.FontSize = 11.5;
+        _selSubtitle.FontSize = 11;
         _selSubtitle.Foreground = Brush.Parse("#24B89B");
         selInfo.Children.Add(_selSubtitle);
 
@@ -362,17 +458,69 @@ public sealed class GameHudView : UserControl
         selInfo.Children.Add(_selManaOrXpBar);
 
         _selStats.FontFamily = new FontFamily("Cascadia Mono, Consolas");
-        _selStats.FontSize = 11.5;
+        _selStats.FontSize = 11;
         _selStats.Foreground = Brush.Parse("#E4D8C1");
         selInfo.Children.Add(_selStats);
-
-        _selArtifactsText.FontSize = 11;
-        _selArtifactsText.Foreground = Brush.Parse("#F5CA64");
-        selInfo.Children.Add(_selArtifactsText);
         selInfo.Children.Add(_multiSelectPanel);
 
         Grid.SetColumn(selInfo, 2);
         selGrid.Children.Add(selInfo);
+
+        // Right Column: Warcraft III 2x3 Sculpted Pusaka Relic Inventory Grid (exact ref2/ref3/ref4 slot grid!)
+        _pusakaGridContainer.Background = Brush.Parse("#C4100B08");
+        _pusakaGridContainer.BorderBrush = Brush.Parse("#887C5D24");
+        _pusakaGridContainer.BorderThickness = new Thickness(1);
+        _pusakaGridContainer.CornerRadius = new CornerRadius(6);
+        _pusakaGridContainer.Padding = new Thickness(6, 4);
+        _pusakaGridContainer.VerticalAlignment = VerticalAlignment.Center;
+
+        var invStack = new StackPanel { Spacing = 3 };
+        invStack.Children.Add(new TextBlock
+        {
+            Text = "PUSAKA",
+            FontFamily = new FontFamily("Georgia"),
+            FontSize = 9.5,
+            FontWeight = FontWeight.Bold,
+            LetterSpacing = 1.5,
+            Foreground = Brush.Parse("#D6B678"),
+            HorizontalAlignment = HorizontalAlignment.Center
+        });
+        var invGrid = new Grid
+        {
+            ColumnDefinitions = new ColumnDefinitions("30,4,30"),
+            RowDefinitions = new RowDefinitions("30,4,30,4,30")
+        };
+        for (int s = 0; s < 6; s++)
+        {
+            var iconTxt = new TextBlock
+            {
+                Text = "·",
+                FontSize = 13,
+                FontWeight = FontWeight.Bold,
+                Foreground = Brush.Parse("#554632"),
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center
+            };
+            var slot = new Border
+            {
+                Width = 30,
+                Height = 30,
+                CornerRadius = new CornerRadius(4),
+                Background = Brush.Parse("#D918110B"),
+                BorderBrush = Brush.Parse("#667C5D24"),
+                BorderThickness = new Thickness(1.2),
+                Child = iconTxt
+            };
+            _pusakaSlots[s] = slot;
+            _pusakaSlotIcons[s] = iconTxt;
+            Grid.SetColumn(slot, (s % 2) * 2);
+            Grid.SetRow(slot, (s / 2) * 2);
+            invGrid.Children.Add(slot);
+        }
+        invStack.Children.Add(invGrid);
+        _pusakaGridContainer.Child = invStack;
+        Grid.SetColumn(_pusakaGridContainer, 4);
+        selGrid.Children.Add(_pusakaGridContainer);
 
         selInner.Child = selGrid;
         selOuter.Child = selInner;
@@ -655,6 +803,12 @@ public sealed class GameHudView : UserControl
         _shrineBadge.Text = $"⛩ Candi: {hp.ShrinesControlled}/{w.Shrines.Count}";
         _perfBadge.Text = $"{w.ActiveUnitCount}u  {g.Stats.Fps:0}fps";
 
+        // Update Top-Center Warcraft III Celestial Sun/Moon Day-Night Clock Medallion!
+        SyncCelestialClock(w.Environment);
+
+        // Update Top-Left Friendly Hero Quick-Select Portrait Column!
+        SyncHeroQuickBar(g);
+
         // Mission & Event Feed
         _objectiveText.Text = w.Config.SpawnWorldBoss
             ? Loc.T("Kalahkan Bos Dunia BATARA KALA di pusat Retakan Jagat Raya!", "Vanquish World Boss BATARA KALA at the Jagat Raya Rift!")
@@ -706,17 +860,152 @@ public sealed class GameHudView : UserControl
         }
     }
 
+    private void SyncCelestialClock(WorldEnvironment env)
+    {
+        bool night = env.IsNight;
+        bool dusk = env.IsDuskOrDawn;
+        _celestialGlyph.Text = night ? "☾" : "☀";
+        _celestialGlyph.Foreground = Brush.Parse(night ? "#DDEAFF" : dusk ? "#FFB75A" : "#FFF3B0");
+        _celestialTimeTag.Text = env.GetTimeLabel().ToUpperInvariant();
+        _celestialOrb.Background = new RadialGradientBrush
+        {
+            Center = new RelativePoint(0.5, 0.4, RelativeUnit.Relative),
+            GradientStops =
+            {
+                new GradientStop(Color.Parse(night ? "#2D468A" : dusk ? "#EB7E34" : "#F9C74F"), 0),
+                new GradientStop(Color.Parse(night ? "#0D1633" : dusk ? "#4A1E3E" : "#1D6FA5"), 1)
+            }
+        };
+    }
+
+    private void SyncHeroQuickBar(NusantaraGame g)
+    {
+        _heroQuickBar.Children.Clear();
+        int count = 0;
+        for (int i = 0; i < g.World.Units.Count && count < 4; i++)
+        {
+            var hero = g.World.Units[i];
+            if (!hero.Alive || !hero.IsHero || hero.PlayerId != g.World.HumanPlayerId) continue;
+            count++;
+
+            var capturedHero = hero;
+            bool sel = hero.Selected;
+            var img = new Image
+            {
+                Width = 48,
+                Height = 48,
+                Stretch = Stretch.UniformToFill,
+                Source = ArtAssetCache.GetPortrait(hero.Def.PortraitKey) ?? ArtAssetCache.GetSprite(hero.Def.SpriteKey)
+            };
+
+            var imgBox = new Grid { Width = 48, Height = 48 };
+            imgBox.Children.Add(img);
+            var lvBadge = new Border
+            {
+                Background = Brush.Parse("#E616100A"),
+                BorderBrush = Brush.Parse("#F7CE72"),
+                BorderThickness = new Thickness(1),
+                CornerRadius = new CornerRadius(7),
+                Padding = new Thickness(4, 0),
+                HorizontalAlignment = HorizontalAlignment.Right,
+                VerticalAlignment = VerticalAlignment.Bottom,
+                Margin = new Thickness(0, 0, 2, 2),
+                Child = new TextBlock
+                {
+                    Text = hero.Level.ToString(),
+                    FontFamily = new FontFamily("Cascadia Mono, Consolas"),
+                    FontSize = 9.5,
+                    FontWeight = FontWeight.Bold,
+                    Foreground = Brush.Parse("#FFE694")
+                }
+            };
+            imgBox.Children.Add(lvBadge);
+
+            double hpPct = Math.Clamp(hero.Hp / (double)Math.Max(1, hero.MaxHp), 0, 1);
+            double mpPct = Math.Clamp(hero.Mana / (double)Math.Max(1, hero.MaxMana), 0, 1);
+
+            var hpBar = new Border
+            {
+                Width = 48, Height = 4.5,
+                Background = Brush.Parse("#CC0C0A08"),
+                Child = new Border
+                {
+                    Width = 48 * hpPct,
+                    HorizontalAlignment = HorizontalAlignment.Left,
+                    Background = Brush.Parse(hpPct > 0.5 ? "#46E878" : hpPct > 0.25 ? "#F5C242" : "#EB4A3F")
+                }
+            };
+            var mpBar = new Border
+            {
+                Width = 48, Height = 3.5,
+                Background = Brush.Parse("#CC0A0D18"),
+                Child = new Border
+                {
+                    Width = 48 * mpPct,
+                    HorizontalAlignment = HorizontalAlignment.Left,
+                    Background = Brush.Parse("#4EA6FF")
+                }
+            };
+
+            var card = new Border
+            {
+                Background = Brush.Parse("#EB16100B"),
+                BorderBrush = Brush.Parse(sel ? "#FFF099" : "#AAE2AD42"),
+                BorderThickness = new Thickness(sel ? 2.4 : 1.6),
+                CornerRadius = new CornerRadius(6),
+                Padding = new Thickness(3),
+                Child = new StackPanel
+                {
+                    Spacing = 2,
+                    Children =
+                    {
+                        new Border { CornerRadius = new CornerRadius(4), ClipToBounds = true, Child = imgBox },
+                        hpBar,
+                        mpBar
+                    }
+                }
+            };
+
+            var btn = new Button
+            {
+                Padding = new Thickness(0),
+                Background = Brushes.Transparent,
+                BorderThickness = new Thickness(0),
+                Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Hand),
+                Content = card
+            };
+            ToolTip.SetTip(btn, $"{hero.Def.Name.Current} (Lv.{hero.Level}) — Klik untuk fokus");
+            btn.Click += (_, _) =>
+            {
+                g.SelectAndFocusUnit(capturedHero);
+                SyncHud(true);
+                GameView.Focus();
+            };
+            _heroQuickBar.Children.Add(btn);
+        }
+    }
+
     private void SyncSelectionInspector(NusantaraGame g)
     {
         _multiSelectPanel.Children.Clear();
         _btnOpenSkillTree.IsVisible = false;
-        _selArtifactsText.IsVisible = false;
+        _pusakaGridContainer.IsVisible = false;
+        _selPortraitHp.IsVisible = false;
+        _selPortraitMp.IsVisible = false;
 
         if (g.SelectedUnits.Count > 0)
         {
             var lead = g.PrimarySelectedHero ?? g.SelectedUnits[0];
             var def = lead.Def;
             _selPortrait.Source = ArtAssetCache.GetPortrait(def.PortraitKey) ?? ArtAssetCache.GetSprite(def.SpriteKey);
+            _selPortraitHp.IsVisible = true;
+            _selPortraitHp.Text = $"{lead.Hp}/{lead.MaxHp}";
+            if (lead.MaxMana > 0)
+            {
+                _selPortraitMp.IsVisible = true;
+                _selPortraitMp.Text = $"{(int)lead.Mana}/{lead.MaxMana}";
+            }
+
             _selName.Text = g.SelectedUnits.Count == 1
                 ? def.Name.Current
                 : $"{def.Name.Current}  (+{g.SelectedUnits.Count - 1})";
@@ -734,21 +1023,39 @@ public sealed class GameHudView : UserControl
                 _selManaOrXpBar.Value = Math.Clamp(lead.Xp, 0, lead.XpToNextLevel);
                 _btnOpenSkillTree.IsVisible = true;
                 _btnOpenSkillTree.Content = lead.SkillPoints > 0
-                    ? $"★ Skill Tree (+{lead.SkillPoints})"
+                    ? $"★ Skill (+{lead.SkillPoints})"
                     : "★ Skill Tree";
 
-                var equipped = lead.Artifacts.Where(a => a != ArtifactId.None).Select(a => GameCatalog.Artifacts[a].Name.Current).ToArray();
-                _selArtifactsText.IsVisible = true;
-                _selArtifactsText.Text = equipped.Length > 0
-                    ? "✦ Pusaka: " + string.Join(", ", equipped)
-                    : Loc.T("✦ Pusaka: (Kalahkan monster Candi untuk Artefak)", "✦ Pusaka: (Slay Shrine Guardians for Relics)");
+                // Populate Warcraft III 2x3 Pusaka Relic Inventory Slots!
+                _pusakaGridContainer.IsVisible = true;
+                var equipped = lead.Artifacts.Where(a => a != ArtifactId.None).ToArray();
+                for (int s = 0; s < 6; s++)
+                {
+                    if (s < equipped.Length)
+                    {
+                        var art = GameCatalog.Artifacts[equipped[s]];
+                        _pusakaSlots[s].Background = Brush.Parse("#DD382410");
+                        _pusakaSlots[s].BorderBrush = Brush.Parse("#F7CE72");
+                        _pusakaSlotIcons[s].Text = "✦";
+                        _pusakaSlotIcons[s].Foreground = Brush.Parse("#FFE684");
+                        ToolTip.SetTip(_pusakaSlots[s], $"{art.Name.Current}\n{art.EffectSummary.Current}");
+                    }
+                    else
+                    {
+                        _pusakaSlots[s].Background = Brush.Parse("#D916100A");
+                        _pusakaSlots[s].BorderBrush = Brush.Parse("#557C5D24");
+                        _pusakaSlotIcons[s].Text = "·";
+                        _pusakaSlotIcons[s].Foreground = Brush.Parse("#4C3D2B");
+                        ToolTip.SetTip(_pusakaSlots[s], Loc.T("Slot Pusaka Kosong", "Empty Pusaka Relic Slot"));
+                    }
+                }
             }
 
-            _selStats.Text = $"HP {lead.Hp}/{lead.MaxHp}   ATK {lead.EffectiveAttack}   ARM {lead.EffectiveArmor}   SPD {lead.EffectiveMoveSpeed:0}";
+            _selStats.Text = $"⚔ ATK {lead.EffectiveAttack}   🛡 ARM {lead.EffectiveArmor}   👟 SPD {lead.EffectiveMoveSpeed:0}";
 
             if (g.SelectedUnits.Count > 1)
             {
-                int cap = Math.Min(10, g.SelectedUnits.Count);
+                int cap = Math.Min(8, g.SelectedUnits.Count);
                 for (int i = 0; i < cap; i++)
                 {
                     var unit = g.SelectedUnits[i];
@@ -770,6 +1077,8 @@ public sealed class GameHudView : UserControl
         {
             var def = b.Def;
             _selPortrait.Source = ArtAssetCache.GetSprite(def.SpriteKey);
+            _selPortraitHp.IsVisible = true;
+            _selPortraitHp.Text = $"{b.Hp}/{b.MaxHp}";
             _selName.Text = def.Name.Current;
             _selSubtitle.Text = b.IsComplete
                 ? (b.TrainQueue.Count > 0 ? Loc.T($"Melatih: {GameCatalog.Units[b.TrainQueue.Peek()].Name.Current} ({b.TrainQueue.Count})", $"Training: {GameCatalog.Units[b.TrainQueue.Peek()].Name.Current} ({b.TrainQueue.Count})") : def.Description.Current)
@@ -779,7 +1088,7 @@ public sealed class GameHudView : UserControl
             _selManaOrXpBar.IsVisible = b.TrainQueue.Count > 0;
             _selManaOrXpBar.Maximum = 100;
             _selManaOrXpBar.Value = b.TrainProgress * 100;
-            _selStats.Text = $"HP {b.Hp}/{b.MaxHp}   ARM {def.Armor}   Supply +{def.SupplyProvided}";
+            _selStats.Text = $"🛡 ARM {def.Armor}   ⚔ Supply +{def.SupplyProvided}";
         }
         else
         {

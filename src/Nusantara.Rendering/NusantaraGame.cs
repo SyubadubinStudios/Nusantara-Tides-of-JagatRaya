@@ -143,15 +143,16 @@ public sealed class NusantaraGame : Game
         var visible = Camera.VisibleBounds;
         float t = (float)TotalTime;
 
-        // Pass 1: Archipelago Terrain, Oceans, Shrines, Rifts & Resources
+        // Pass 1: Seamless Splatted Archipelago Terrain, Rodin Doodads & Ground Scorch/Rain Decals
         Batch.Begin(Framebuffer, view, BlendMode.Alpha, SpriteSortMode.Deferred);
         Terrain.Draw(Batch, World, visible, t, Sprites);
+        Effects.DrawGroundDecals(Batch, World, visible, t);
         Batch.End();
 
-        // Pass 2: Y-Sorted Buildings, Units, Warships, Heroes, Projectiles & Particles
+        // Pass 2: Y-Sorted Buildings, Units, Warships, Heroes, Projectiles, Spell Pillars & Particles
         Batch.Begin(Framebuffer, view, BlendMode.Alpha, SpriteSortMode.BackToFront);
         Entities.Draw(Batch, World, visible, t, Sprites);
-        Effects.DrawParticles(Batch, visible);
+        Effects.DrawParticles(Batch, visible, t, Sprites);
         DrawWorldOverlays(t);
         Batch.End();
 
@@ -160,8 +161,8 @@ public sealed class NusantaraGame : Game
         Effects.DrawFogOfWar(Batch, World, visible);
         Batch.End();
 
-        // Pass 4: Blitz.Net Deferred 2D HDR Lighting (Dusk/Night Torches, Candi Braziers, Rifts)
-        Effects.ApplyDynamicLighting(Framebuffer, Camera, World, t);
+        // Pass 4: Blitz.Net Deferred 2D HDR Lighting (Candi Obelisks, Torches, Spell Pillars & Rifts)
+        Effects.ApplyDynamicLighting(Framebuffer, Camera, World, t, Terrain.TorchPositions);
 
         // Pass 5: Screen-Space Weather, Drag Selection Box & Optional Perf Overlay
         Batch.Begin(Framebuffer);
@@ -675,6 +676,13 @@ public sealed class NusantaraGame : Game
         ClearSelection();
         unit.Selected = true;
         RefreshSelectionCache();
+    }
+
+    public void SelectAndFocusUnit(Unit unit)
+    {
+        SelectSingleUnit(unit);
+        Camera.Position = unit.Position;
+        Camera.ClampToLimits();
     }
 
     public void ClearSelection()

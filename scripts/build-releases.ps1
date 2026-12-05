@@ -1,5 +1,5 @@
 ﻿param(
-    [string]$Version = "2.0.0",
+    [string]$Version = "2.1.0",
     [string]$OutDir = "dist"
 )
 
@@ -149,7 +149,7 @@ cat > "$APP_BUNDLE/Contents/Info.plist" <<EOF
     <key>CFBundleName</key><string>Nusantara Tides of Jagat Raya</string>
     <key>CFBundleDisplayName</key><string>Nusantara: Tides of Jagat Raya</string>
     <key>CFBundleIdentifier</key><string>com.syubadubinstudios.nusantarajagatraya</string>
-    <key>CFBundleVersion</key><string>2.0.0</string>
+    <key>CFBundleVersion</key><string>2.1.0</string>
     <key>CFBundleExecutable</key><string>Nusantara.Desktop</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>NSHighResolutionCapable</key><true/>

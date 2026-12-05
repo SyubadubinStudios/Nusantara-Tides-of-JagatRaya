@@ -66,10 +66,11 @@
   - **Retakan Jagat Raya** terbuka berkala memunculkan monster mitologi (*Garuda Purba*, *Naga Besukih*, *Buto Ijo*, *Genderuwo Agung*, *Harimau Jadi-Jadian*, *Banaspati*) beserta jatuhan Artefak Pusaka.
   - **Siklus Siang-Malam + Pencahayaan 2D HDR Blitz.Net**: Obor *Pendopo Agung*, anglo api *Candi Penjaga*, aura Pahlawan, dan pusaran *Retakan Jagat Raya* menyala dramatis saat senja dan malam.
   - **Angin Muson**: Arah angin tropis dinamis yang mendorong kecepatan berlayar kapal perang hingga +32%.
-- **Peningkatan Grafis, Animasi & VFX ala Warcraft II (v2.0)**:
-  - Tekstur medan berlukis tangan `32×32` (`TerrainTileAtlas`) lengkap dengan **4 frame animasi ombak laut**, **auto-tiling garis pantai berpasir & buih ombak beranimasi**, kanopi rimba tropis bergoyang, sawah berundak Subak, dan lantai batu Candi Borobudur.
-  - Animasi multi-fase ala Warcraft II: napas idle, ayunan langkah prajurit, kepakan sayap & bayangan tinggi unit udara, olengan kapal mengikuti ombak dengan jejak buih berbentuk V, lunge serangan jarak dekat + busur tebasan Keris/Mandau, recoil & kilatan moncong meriam, api & asap kebakaran pada bangunan rusak, serta animasi tumbang & kapal karam!
-  - Proyektil berorientasi: panah api, bola meriam Lantaka melengkung parabolik berbayangan, semburan api **Kapal Api Melayu**, petir emas bergerigi, cincin gelombang kejut (*shockwave*), getaran kamera (*screen shake*), dan kunang-kunang tropis!
+- **Remaster Visual, Animasi, VFX & HUD ala Warcraft III (v2.1)**:
+  - **Medan Kepulauan Organik Tanpa Garis Kotak (`TerrainRenderer`)**: Blending splatting mulus melengkung untuk garis pantai berpasir & buih ombak beranimasi, kedalaman laut transparan, sawah berundak Subak, lantai batu Candi Borobudur berlumut dengan rumput merambat, serta **8 properti lingkungan lukisan Rodin MCP** (pohon beringin & palem rimba bergoyang, tambang emas, kincir sawah, karang pesisir, obelisk obor Candi, kuil Borobudur & altar Dupa Sakti).
+  - **Peta Kampanye Kartografi Lukisan Tangan (`campaign-map-nusantara.png`)**: Ilustrasi peta kepulauan Indonesia bergaya Warcraft hasil Rodin MCP (GPT Image Flare) berbingkai Garuda emas & kompas Majapahit dengan 11 medali babak interaktif dari Danau Toba, Sriwijaya, Jawa, Bromo, Laut Selatan, Bali, Mahakam, Sulawesi, Maluku, hingga Raja Ampat.
+  - **VFX Mantra & Animasi Multi-Fase ala Warcraft III**: Pilar api/surya/retakan/ombak transparan berputar lengkap dengan pita energi spiral, bekas kawah ledakan & lingkaran mantra permanen di tanah, **Sigil Aura Pahlawan** berputar, lidah api penyembuh hijau-emas naik pada pasukan, hujan badai tropis dengan riak percikan di tanah, busur tebasan senjata, roh prajurit gugur, serta pencahayaan 2D HDR malam yang seimbang!
+  - **HUD Taktis Warcraft III**: **Jam Surya & Rembulan** interaktif di tengah atas, **Kolom Potret Cepat Pahlawan** di kiri atas (HP/MP/Level real-time), angka HP/MP langsung di bawah potret, serta **Grid 2×3 Slot Pusaka Legendaris**!
 - **Seluruh 4 Ekspansi Lengkap & Dapat Dimainkan (7 Faksi, 11 Babak, 14 Pahlawan, 2 Bos Dunia)**:
   - **EXP-01 — Rise of Sriwijaya** (*Babak VIII*, Faksi `Sriwijaya`): *Dapunta Hyang*, *Kapal Api Melayu*, *Kapal Borobudur*, *Laksamana Sriwijaya*, dan peta Sungai Musi Palembang.
   - **EXP-02 — Kingdom of Borneo** (*Babak IX*, Faksi `KutaiBorneo`): *Maharaja Mulawarman*, *Ksatria Yupa*, *Perahu Perang Mahakam*, *Pawang Sungai*, pusaka *Yupa Emas*, dan **Bos Dunia Naga Erau**!
@@ -83,15 +84,15 @@
 
 ## Unduh & Instalasi Multi-Platform (Windows, Linux & macOS)
 
-Paket **self-contained** (tidak perlu memasang .NET runtime secara terpisah!) beserta skrip installer untuk tiap sistem operasi tersedia di [**GitHub Releases (`v2.0.0`)**](https://github.com/SyubadubinStudios/Nusantara-Tides-of-JagatRaya/releases/tag/v2.0.0):
+Paket **self-contained** (tidak perlu memasang .NET runtime secara terpisah!) beserta skrip installer untuk tiap sistem operasi tersedia di [**GitHub Releases (`v2.1.0`)**](https://github.com/SyubadubinStudios/Nusantara-Tides-of-JagatRaya/releases/tag/v2.1.0):
 
 | Platform | Arsitektur | Paket Unduhan | Cara Instalasi & Main |
 |---|---|---|---|
-| **Windows 10 / 11** | `x64` | [`Nusantara-Tides-of-JagatRaya-v2.0.0-win-x64.zip`](https://github.com/SyubadubinStudios/Nusantara-Tides-of-JagatRaya/releases/download/v2.0.0/Nusantara-Tides-of-JagatRaya-v2.0.0-win-x64.zip) | Ekstrak lalu klik ganda `Install-Nusantara.cmd` (membuat pintasan Desktop & Start Menu), atau jalankan `Nusantara.Desktop.exe` langsung |
-| **Linux** | `x64` | [`Nusantara-Tides-of-JagatRaya-v2.0.0-linux-x64.tar.gz`](https://github.com/SyubadubinStudios/Nusantara-Tides-of-JagatRaya/releases/download/v2.0.0/Nusantara-Tides-of-JagatRaya-v2.0.0-linux-x64.tar.gz) | `tar -xzf *.tar.gz && cd Nusantara-* && bash install-linux.sh` (memasang entri menu aplikasi FreeDesktop) |
-| **macOS (Apple Silicon)** | `arm64` (M1–M4) | [`Nusantara-Tides-of-JagatRaya-v2.0.0-osx-arm64.tar.gz`](https://github.com/SyubadubinStudios/Nusantara-Tides-of-JagatRaya/releases/download/v2.0.0/Nusantara-Tides-of-JagatRaya-v2.0.0-osx-arm64.tar.gz) | `tar -xzf *.tar.gz && cd Nusantara-* && bash install-macos.sh` (membuat bundle `~/Applications/Nusantara Tides of Jagat Raya.app`) |
-| **macOS (Intel)** | `x64` | [`Nusantara-Tides-of-JagatRaya-v2.0.0-osx-x64.tar.gz`](https://github.com/SyubadubinStudios/Nusantara-Tides-of-JagatRaya/releases/download/v2.0.0/Nusantara-Tides-of-JagatRaya-v2.0.0-osx-x64.tar.gz) | `tar -xzf *.tar.gz && cd Nusantara-* && bash install-macos.sh` (membuat bundle `.app`) |
-| **Checksum** | Semua | [`SHA256SUMS.txt`](https://github.com/SyubadubinStudios/Nusantara-Tides-of-JagatRaya/releases/download/v2.0.0/SHA256SUMS.txt) | Verifikasi integritas berkas SHA-256 |
+| **Windows 10 / 11** | `x64` | [`Nusantara-Tides-of-JagatRaya-v2.1.0-win-x64.zip`](https://github.com/SyubadubinStudios/Nusantara-Tides-of-JagatRaya/releases/download/v2.1.0/Nusantara-Tides-of-JagatRaya-v2.1.0-win-x64.zip) | Ekstrak lalu klik ganda `Install-Nusantara.cmd` (membuat pintasan Desktop & Start Menu), atau jalankan `Nusantara.Desktop.exe` langsung |
+| **Linux** | `x64` | [`Nusantara-Tides-of-JagatRaya-v2.1.0-linux-x64.tar.gz`](https://github.com/SyubadubinStudios/Nusantara-Tides-of-JagatRaya/releases/download/v2.1.0/Nusantara-Tides-of-JagatRaya-v2.1.0-linux-x64.tar.gz) | `tar -xzf *.tar.gz && cd Nusantara-* && bash install-linux.sh` (memasang entri menu aplikasi FreeDesktop) |
+| **macOS (Apple Silicon)** | `arm64` (M1–M4) | [`Nusantara-Tides-of-JagatRaya-v2.1.0-osx-arm64.tar.gz`](https://github.com/SyubadubinStudios/Nusantara-Tides-of-JagatRaya/releases/download/v2.1.0/Nusantara-Tides-of-JagatRaya-v2.1.0-osx-arm64.tar.gz) | `tar -xzf *.tar.gz && cd Nusantara-* && bash install-macos.sh` (membuat bundle `~/Applications/Nusantara Tides of Jagat Raya.app`) |
+| **macOS (Intel)** | `x64` | [`Nusantara-Tides-of-JagatRaya-v2.1.0-osx-x64.tar.gz`](https://github.com/SyubadubinStudios/Nusantara-Tides-of-JagatRaya/releases/download/v2.1.0/Nusantara-Tides-of-JagatRaya-v2.1.0-osx-x64.tar.gz) | `tar -xzf *.tar.gz && cd Nusantara-* && bash install-macos.sh` (membuat bundle `.app`) |
+| **Checksum** | Semua | [`SHA256SUMS.txt`](https://github.com/SyubadubinStudios/Nusantara-Tides-of-JagatRaya/releases/download/v2.1.0/SHA256SUMS.txt) | Verifikasi integritas berkas SHA-256 |
 
 ---
 

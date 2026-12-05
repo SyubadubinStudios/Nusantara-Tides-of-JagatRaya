@@ -182,14 +182,26 @@ public sealed class MainWindow : Window
             }
 
             var game = new NusantaraGame(dayWorld, enableAudio: false, width: 1280, height: 720);
-            game.Camera.Position = (spawn + seaSpot) * 0.5f + new Vector2(45, 10);
+            game.Camera.Position = (spawn + seaSpot) * 0.5f + new Vector2(30, 8);
             game.Camera.ClampToLimits();
-            if (game.PrimarySelectedHero is { } dh)
+            var dayHero = dayWorld.Units.FirstOrDefault(u => u.Alive && u.PlayerId == 0 && u.IsHero);
+            if (dayHero != null)
             {
-                dh.GainXp(160);
-                dayWorld.CastHeroSkill(dh, 0, dh.Position);
+                dayHero.Position = spawn + new Vector2(38, 14);
+                dayHero.TryEquipArtifact(ArtifactId.KerisMpuGandring);
+                dayHero.TryEquipArtifact(ArtifactId.KotangAntakusuma);
+                dayHero.GainXp(160);
+                game.SelectSingleUnit(dayHero);
             }
-            game.RunHeadless(40, 1.0 / 30.0);
+            game.RunHeadless(28, 1.0 / 30.0);
+            // Cast Hero Warcry + one blazing naval flame plume cleanly over the enemy warship!
+            if (dayHero != null)
+            {
+                dayWorld.CastHeroSkill(dayHero, 0, dayHero.Position + new Vector2(90, 0));
+                if (enemyShip != null)
+                    dayWorld.PendingVfx.Enqueue(new VfxBurst(VfxKind.FlameStream, enemyShip.Position, 42f, new Blitz.Net.Mathematics.Color(255, 118, 28), new Vector2(1, 0)));
+            }
+            game.RunHeadless(8, 1.0 / 30.0);
 
             _gameHudView.AttachGame(game);
             ShowOnly(_gameHudView);
@@ -198,36 +210,54 @@ public sealed class MainWindow : Window
             await WaitFramesAsync(450);
             SaveControlPng(Path.Combine(docsImg, "04-gameplay-stronghold-hud.png"));
 
-            // 5. Nighttime 2D HDR Lighting — EXP-04 Legends Trio (Hayam Wuruk, Ken Arok, Sisingamangaraja) vs BATARA KALA & NAGA ERAU!
+            // 5. Nighttime 2D HDR Lighting + Tropical Storm Rain + Roaring Spell Pillar — EXP-04 Legends Trio vs BATARA KALA & NAGA ERAU!
             var nightWorld = RtsWorld.FromCampaignAct(11, AiDifficulty.Senopati);
             nightWorld.Environment.TimeOfDay = 0.92f;
+            nightWorld.Environment.Weather = WeatherType.BadaiLautSelatan;
             nightWorld.HumanFog.RevealAll = true;
             nightWorld.UpdateFogOfWar();
             var riftCenter = nightWorld.Map.RiftAnchorPoints[0];
-            var hWuruk = nightWorld.SpawnUnit(0, UnitTypeId.HeroHayamWuruk, riftCenter + new Vector2(-115, 25));
-            var hArok = nightWorld.SpawnUnit(0, UnitTypeId.HeroKenArok, riftCenter + new Vector2(-82, -48));
-            var hSisinga = nightWorld.SpawnUnit(0, UnitTypeId.HeroSisingamangaraja, riftCenter + new Vector2(-88, 72));
-            nightWorld.SpawnUnit(0, UnitTypeId.RohCenderawasih, riftCenter + new Vector2(-135, -20));
-            for (int i = 0; i < 8; i++)
+            // Reuse existing Act 11 Legends Heroes so Top-Left Warcraft III Hero Bar shows the exact 3 unique Legends Heroes!
+            var hWuruk = nightWorld.Units.FirstOrDefault(u => u.Alive && u.PlayerId == 0 && u.TypeId == UnitTypeId.HeroHayamWuruk)
+                         ?? nightWorld.SpawnUnit(0, UnitTypeId.HeroHayamWuruk, riftCenter + new Vector2(-118, 22));
+            if (hWuruk != null) hWuruk.Position = riftCenter + new Vector2(-118, 22);
+            var hArok = nightWorld.Units.FirstOrDefault(u => u.Alive && u.PlayerId == 0 && u.TypeId == UnitTypeId.HeroKenArok)
+                        ?? nightWorld.SpawnUnit(0, UnitTypeId.HeroKenArok, riftCenter + new Vector2(-88, -62));
+            if (hArok != null) hArok.Position = riftCenter + new Vector2(-88, -62);
+            var hSisinga = nightWorld.Units.FirstOrDefault(u => u.Alive && u.PlayerId == 0 && u.TypeId == UnitTypeId.HeroSisingamangaraja)
+                           ?? nightWorld.SpawnUnit(0, UnitTypeId.HeroSisingamangaraja, riftCenter + new Vector2(-92, 86));
+            if (hSisinga != null) hSisinga.Position = riftCenter + new Vector2(-92, 86);
+            nightWorld.SpawnUnit(0, UnitTypeId.RohCenderawasih, riftCenter + new Vector2(-150, -34));
+            for (int i = 0; i < 7; i++)
             {
-                var u = nightWorld.SpawnUnit(0, i % 3 == 0 ? UnitTypeId.MeriamLantaka : UnitTypeId.Jawara, riftCenter + new Vector2(-145 - (i % 3) * 24, -42 + i * 16));
-                if (u != null) nightWorld.IssueAttackMove(u, riftCenter);
+                var u = nightWorld.SpawnUnit(0, i % 3 == 0 ? UnitTypeId.MeriamLantaka : UnitTypeId.Jawara, riftCenter + new Vector2(-158 - (i % 3) * 26, -56 + i * 20));
+                if (u != null) nightWorld.IssueAttackMove(u, riftCenter + new Vector2(40, 0));
             }
-            var fireFleet = nightWorld.SpawnUnit(0, UnitTypeId.KapalApiMelayu, nightWorld.Map.FindNearestWalkable(riftCenter + new Vector2(130, 110), UnitDomain.Naval, 22));
-            var ghostFleet = nightWorld.SpawnUnit(1, UnitTypeId.ArmadaLautSelatan, nightWorld.Map.FindNearestWalkable(riftCenter + new Vector2(185, 85), UnitDomain.Naval, 22));
+            var fireFleet = nightWorld.SpawnUnit(0, UnitTypeId.KapalApiMelayu, nightWorld.Map.FindNearestWalkable(riftCenter + new Vector2(145, 118), UnitDomain.Naval, 22));
+            var ghostFleet = nightWorld.SpawnUnit(1, UnitTypeId.ArmadaLautSelatan, nightWorld.Map.FindNearestWalkable(riftCenter + new Vector2(205, 92), UnitDomain.Naval, 22));
             if (fireFleet != null && ghostFleet != null) nightWorld.IssueAttackUnit(fireFleet, ghostFleet);
+
+            // Position Batara Kala & Naga Erau cleanly on the eastern side of the mossy Borobudur plaza so every hero & boss shines!
+            var batara = nightWorld.Units.FirstOrDefault(u => u.Alive && u.TypeId == UnitTypeId.BataraKala);
+            var naga = nightWorld.Units.FirstOrDefault(u => u.Alive && u.TypeId == UnitTypeId.NagaErau);
+            if (batara != null) batara.Position = riftCenter + new Vector2(105, -24);
+            if (naga != null) naga.Position = riftCenter + new Vector2(128, 72);
 
             var nightGame = new NusantaraGame(nightWorld, enableAudio: false, width: 1280, height: 720);
             nightGame.Camera.Position = riftCenter;
             nightGame.Camera.ClampToLimits();
             if (hWuruk != null)
             {
+                hWuruk.TryEquipArtifact(ArtifactId.GajahDompak);
+                hWuruk.TryEquipArtifact(ArtifactId.YupaEmasKutai);
+                hWuruk.TryEquipArtifact(ArtifactId.KerisMpuGandring);
                 nightGame.SelectSingleUnit(hWuruk);
-                nightWorld.CastHeroSkill(hWuruk, 0, riftCenter);
             }
-            if (hArok != null) nightWorld.CastHeroSkill(hArok, 0, riftCenter);
-            if (hSisinga != null) nightWorld.CastHeroSkill(hSisinga, 0, riftCenter);
-            nightGame.RunHeadless(32, 1.0 / 30.0);
+            nightGame.RunHeadless(16, 1.0 / 30.0);
+            // Trigger ONE dramatic Warcraft III fiery spell strike on the clash center (leaving Heroes & World Bosses crystal clear!)
+            if (hWuruk != null) nightWorld.CastHeroSkill(hWuruk, 0, hWuruk.Position);
+            nightWorld.PendingVfx.Enqueue(new VfxBurst(VfxKind.CurseNova, riftCenter + new Vector2(22, -4), 92f, new Blitz.Net.Mathematics.Color(255, 108, 28), new Vector2(1, 0)));
+            nightGame.RunHeadless(6, 1.0 / 30.0);
 
             _gameHudView.AttachGame(nightGame);
             nightGame.Minimap.Update(nightWorld, nightGame.Camera, 2f, force: true);

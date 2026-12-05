@@ -12,6 +12,7 @@ public static class ArtAssetCache
     private static readonly string? ArtRoot = SpriteAtlasLoader.ResolveAssetsRoot();
 
     public static Bitmap? GetKeyArt() => LoadRelative("keyart-nusantara.png");
+    public static Bitmap? GetCampaignMap() => LoadRelative("campaign-map-nusantara.png");
     public static Bitmap? GetPortrait(string? key) => string.IsNullOrWhiteSpace(key) ? null : LoadRelative(Path.Combine("portraits", $"{key}.png"));
     public static Bitmap? GetEmblem(string key) => LoadRelative(Path.Combine("emblems", $"{key}.png"));
     public static Bitmap? GetSprite(string key) => LoadRelative(Path.Combine("sprites", $"{key}.png"));

@@ -99,64 +99,108 @@ public sealed class CampaignView : UserControl
         // Main Split: Left Archipelago Cartography Map, Right Lontar Dossier
         var body = new Grid
         {
-            Margin = new Thickness(28, 22, 28, 26),
-            ColumnDefinitions = new ColumnDefinitions("1.35*,22,1*")
+            Margin = new Thickness(24, 18, 24, 22),
+            ColumnDefinitions = new ColumnDefinitions("1.65*,18,1*")
         };
 
-        // LEFT: Cartographic Archipelago Map
+        // LEFT: Hand-Painted Rodin Cartographic Archipelago War Map (1536x1024 -> 900x600 coordinate space!)
         var mapOuter = new Border { Classes = { "bezel-outer" } };
         var mapInner = new Border
         {
             Classes = { "bezel-inner" },
             Padding = new Thickness(0),
             ClipToBounds = true,
-            Background = new RadialGradientBrush
-            {
-                Center = new RelativePoint(0.5, 0.5, RelativeUnit.Relative),
-                GradientStops =
-                {
-                    new GradientStop(Color.Parse("#143B47"), 0),
-                    new GradientStop(Color.Parse("#0B202A"), 0.7),
-                    new GradientStop(Color.Parse("#08131A"), 1)
-                }
-            }
+            Background = Brush.Parse("#08151D")
         };
 
+        const double mapW = 900.0;
+        const double mapH = 600.0;
         var mapGrid = new Grid();
-        // Cartographic gridlines & stylized Indonesian Archipelago silhouettes via Canvas
-        var canvas = new Canvas { Width = 720, Height = 520 };
-        for (int gx = 90; gx < 720; gx += 90)
-            canvas.Children.Add(new Line { StartPoint = new Point(gx, 0), EndPoint = new Point(gx, 520), Stroke = Brush.Parse("#1AE2AD42"), StrokeThickness = 1 });
-        for (int gy = 80; gy < 520; gy += 80)
-            canvas.Children.Add(new Line { StartPoint = new Point(0, gy), EndPoint = new Point(720, gy), Stroke = Brush.Parse("#1AE2AD42"), StrokeThickness = 1 });
-        AddIslandBlob(canvas, 38, 92, 130, 128, "#284B32");    // Sumatra Utara
-        AddIslandBlob(canvas, 98, 178, 118, 110, "#2E5436");   // Sumatra Selatan (Sriwijaya)
-        AddIslandBlob(canvas, 172, 316, 232, 58, "#38633A");   // Pulau Jawa (Majapahit)
-        AddIslandBlob(canvas, 396, 354, 62, 34, "#4C6A36");    // Pulau Bali
-        AddIslandBlob(canvas, 290, 118, 168, 146, "#245234");  // Kalimantan (Borneo)
-        AddIslandBlob(canvas, 474, 182, 92, 116, "#2F5B3A");   // Sulawesi
-        AddIslandBlob(canvas, 574, 224, 120, 92, "#3A543E");   // Maluku & Raja Ampat
+        var canvas = new Canvas { Width = mapW, Height = mapH };
 
-        // Sea route dotted golden path connecting Acts 1 -> 7
-        var route = new Polyline
+        // Base Rodin-Painted Indonesian Archipelago Cartography Artwork!
+        var paintedMap = ArtAssetCache.GetCampaignMap();
+        if (paintedMap != null)
         {
-            Stroke = Brush.Parse("#99E2AD42"),
-            StrokeThickness = 2,
-            StrokeDashArray = [5, 4]
-        };
-        foreach (var act in GameCatalog.CampaignActs)
-            route.Points.Add(new Point(act.MapXPercent * 720, act.MapYPercent * 520));
-        canvas.Children.Add(route);
+            var mapImg = new Image
+            {
+                Source = paintedMap,
+                Width = mapW,
+                Height = mapH,
+                Stretch = Stretch.Fill
+            };
+            Canvas.SetLeft(mapImg, 0);
+            Canvas.SetTop(mapImg, 0);
+            canvas.Children.Add(mapImg);
+        }
 
-        // Clickable Act Medallion Pins (7 Core Acts + 4 Expansion Acts!)
+        // Core Campaign Sea Route (Acts I -> VII): shadow line + glowing gilded dashed route
+        var coreActs = GameCatalog.CampaignActs.Where(a => a.ActNumber <= 7).OrderBy(a => a.ActNumber).ToList();
+        var routeShadow = new Polyline
+        {
+            Stroke = Brush.Parse("#AA0A0806"),
+            StrokeThickness = 4.5,
+            StrokeDashArray = [6, 5]
+        };
+        var routeGold = new Polyline
+        {
+            Stroke = Brush.Parse("#DDF7CE72"),
+            StrokeThickness = 2.4,
+            StrokeDashArray = [6, 5]
+        };
+        foreach (var act in coreActs)
+        {
+            var pt = new Point(act.MapXPercent * mapW, act.MapYPercent * mapH);
+            routeShadow.Points.Add(pt);
+            routeGold.Points.Add(pt);
+        }
+        canvas.Children.Add(routeShadow);
+        canvas.Children.Add(routeGold);
+
+        // Expansion Maritime Route (Acts VIII -> XI): luminous emerald-jade dashed path!
+        var expActs = GameCatalog.CampaignActs.Where(a => a.ActNumber >= 8).OrderBy(a => a.ActNumber).ToList();
+        var expRoute = new Polyline
+        {
+            Stroke = Brush.Parse("#BB42F5D4"),
+            StrokeThickness = 2.2,
+            StrokeDashArray = [4, 5]
+        };
+        foreach (var act in expActs)
+            expRoute.Points.Add(new Point(act.MapXPercent * mapW, act.MapYPercent * mapH));
+        canvas.Children.Add(expRoute);
+
+        // Clickable Ornate Embossed Act Medallion Pins (7 Core Acts + 4 Expansion Acts!)
         foreach (var act in GameCatalog.CampaignActs)
         {
             bool isExp = act.ActNumber >= 8;
+            double cx = act.MapXPercent * mapW;
+            double cy = act.MapYPercent * mapH;
+            double sz = act.HasWorldBoss ? 48 : isExp ? 42 : 38;
+
+            // Radiant outer glow ring beneath the medallion
+            var glowRing = new Ellipse
+            {
+                Width = sz + 14,
+                Height = sz + 14,
+                Fill = new RadialGradientBrush
+                {
+                    GradientStops =
+                    {
+                        new GradientStop(Color.Parse(act.HasWorldBoss ? "#99C95CFF" : isExp ? "#8824E8C4" : "#88F7CE72"), 0),
+                        new GradientStop(Color.Parse("#00000000"), 1)
+                    }
+                },
+                IsHitTestVisible = false
+            };
+            Canvas.SetLeft(glowRing, cx - glowRing.Width * 0.5);
+            Canvas.SetTop(glowRing, cy - glowRing.Height * 0.5);
+            canvas.Children.Add(glowRing);
+
             var pin = new Button
             {
-                Width = act.HasWorldBoss ? 52 : isExp ? 46 : 42,
-                Height = act.HasWorldBoss ? 52 : isExp ? 46 : 42,
-                CornerRadius = new CornerRadius(26),
+                Width = sz,
+                Height = sz,
+                CornerRadius = new CornerRadius(sz * 0.5),
                 Padding = new Thickness(0),
                 HorizontalContentAlignment = HorizontalAlignment.Center,
                 VerticalContentAlignment = VerticalAlignment.Center,
@@ -167,52 +211,78 @@ public sealed class CampaignView : UserControl
                     FontFamily = new FontFamily("Georgia"),
                     FontWeight = FontWeight.Bold,
                     FontSize = act.HasWorldBoss && !isExp ? 20 : 13,
-                    Foreground = Brush.Parse("#FFF4D4")
+                    Foreground = Brush.Parse("#FFF6DC")
                 }
             };
             int actNum = act.ActNumber;
             pin.Click += (_, _) => SelectAct(actNum);
-            Canvas.SetLeft(pin, act.MapXPercent * 720 - pin.Width * 0.5);
-            Canvas.SetTop(pin, act.MapYPercent * 520 - pin.Height * 0.5);
+            Canvas.SetLeft(pin, cx - sz * 0.5);
+            Canvas.SetTop(pin, cy - sz * 0.5);
             canvas.Children.Add(pin);
             _actButtons[actNum] = pin;
 
             string pinTag = act.ActNumber switch
             {
-                7 => "BATARA KALA",
-                8 => "SRIWIJAYA",
-                9 => "BORNEO",
-                10 => "MALUKU",
-                11 => "LEGENDS",
+                1 => "I • MAJAPAHIT",
+                2 => "II • SELAT MALAKA",
+                3 => "III • LAUT SELATAN",
+                4 => "IV • BALI",
+                5 => "V • SULAWESI",
+                6 => "VI • BROMO",
+                7 => "★ BATARA KALA",
+                8 => "E1 • SRIWIJAYA",
+                9 => "E2 • BORNEO",
+                10 => "E3 • MALUKU",
+                11 => "E4 • DANAU TOBA",
                 _ => $"Act {ToRoman(act.ActNumber)}"
             };
-            var lbl = new TextBlock
+            var tagPill = new Border
             {
-                Text = pinTag,
-                FontSize = 10.5,
-                FontWeight = FontWeight.Bold,
-                Foreground = isExp ? Brush.Parse("#6CF0D5") : act.HasWorldBoss ? Brush.Parse("#D78CFF") : Brush.Parse("#F0E6D2")
+                Background = Brush.Parse("#D8110C08"),
+                BorderBrush = Brush.Parse(isExp ? "#9924D8B4" : act.HasWorldBoss ? "#AACB6BFF" : "#99E2AD42"),
+                BorderThickness = new Thickness(1),
+                CornerRadius = new CornerRadius(4),
+                Padding = new Thickness(6, 2),
+                IsHitTestVisible = false,
+                Child = new TextBlock
+                {
+                    Text = pinTag,
+                    FontFamily = new FontFamily("Georgia"),
+                    FontSize = 10,
+                    FontWeight = FontWeight.Bold,
+                    Foreground = isExp ? Brush.Parse("#7CF7DE") : act.HasWorldBoss ? Brush.Parse("#E3A4FF") : Brush.Parse("#FFE6A8")
+                }
             };
-            Canvas.SetLeft(lbl, act.MapXPercent * 720 - 26);
-            Canvas.SetTop(lbl, act.MapYPercent * 520 + pin.Height * 0.5 + 3);
-            canvas.Children.Add(lbl);
+            Canvas.SetLeft(tagPill, cx - Math.Max(34, pinTag.Length * 3.4));
+            Canvas.SetTop(tagPill, cy + sz * 0.5 + 3);
+            canvas.Children.Add(tagPill);
         }
 
         var viewbox = new Viewbox { Child = canvas, Stretch = Stretch.Uniform };
         mapGrid.Children.Add(viewbox);
 
-        // Cartographic compass rose label
-        mapGrid.Children.Add(new TextBlock
+        // Cartographic compass banner badge at bottom center
+        var mapTitlePill = new Border
         {
-            Text = "PETA KEPULAUAN NUSANTARA  •  RETAKAN JAGAT RAYA",
-            FontFamily = new FontFamily("Georgia"),
-            FontSize = 11,
-            LetterSpacing = 2.5,
-            Foreground = Brush.Parse("#99E2AD42"),
+            Background = Brush.Parse("#CC120D08"),
+            BorderBrush = Brush.Parse("#88E2AD42"),
+            BorderThickness = new Thickness(1),
+            CornerRadius = new CornerRadius(14),
+            Padding = new Thickness(16, 4),
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Bottom,
-            Margin = new Thickness(0, 0, 0, 14)
-        });
+            Margin = new Thickness(0, 0, 0, 10),
+            Child = new TextBlock
+            {
+                Text = "✦  PETA PERANG KEPULAUAN NUSANTARA  •  11 BABAK KAMPANYE  ✦",
+                FontFamily = new FontFamily("Georgia"),
+                FontSize = 11,
+                LetterSpacing = 2,
+                FontWeight = FontWeight.Bold,
+                Foreground = Brush.Parse("#F7CE72")
+            }
+        };
+        mapGrid.Children.Add(mapTitlePill);
 
         mapInner.Child = mapGrid;
         mapOuter.Child = mapInner;
@@ -263,11 +333,13 @@ public sealed class CampaignView : UserControl
         Grid.SetColumn(heroFrame, 0);
         vsGrid.Children.Add(heroFrame);
 
-        var vsMid = new StackPanel { Margin = new Thickness(14, 0), VerticalAlignment = VerticalAlignment.Center, Spacing = 4 };
-        _heroName.FontSize = 14;
+        var vsMid = new StackPanel { Margin = new Thickness(12, 0), VerticalAlignment = VerticalAlignment.Center, Spacing = 4 };
+        _heroName.FontSize = 13.5;
         _heroName.FontWeight = FontWeight.Bold;
+        _heroName.TextWrapping = TextWrapping.Wrap;
         _heroName.Foreground = Brush.Parse("#F0E6D2");
-        _enemyName.FontSize = 12.5;
+        _enemyName.FontSize = 12;
+        _enemyName.TextWrapping = TextWrapping.Wrap;
         _enemyName.Foreground = Brush.Parse("#E48472");
         vsMid.Children.Add(_heroName);
         vsMid.Children.Add(_enemyName);
@@ -331,21 +403,6 @@ public sealed class CampaignView : UserControl
         Grid.SetRow(body, 1);
         root.Children.Add(body);
         Content = root;
-    }
-
-    private static void AddIslandBlob(Canvas canvas, double x, double y, double w, double h, string fillHex)
-    {
-        var el = new Ellipse
-        {
-            Width = w,
-            Height = h,
-            Fill = Brush.Parse(fillHex),
-            Stroke = Brush.Parse("#66C9B07A"),
-            StrokeThickness = 2
-        };
-        Canvas.SetLeft(el, x);
-        Canvas.SetTop(el, y);
-        canvas.Children.Add(el);
     }
 
     public void SelectAct(int actNumber)

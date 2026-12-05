@@ -427,6 +427,7 @@ FodyWeavers.xsd
 
 # Nusantara build & release staging
 dist/
+reference/
 GptImageFlare_History.json
 bin/
 obj/

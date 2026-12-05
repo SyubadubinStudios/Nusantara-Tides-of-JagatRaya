@@ -107,13 +107,20 @@ public sealed class EntityRenderer
             return;
         }
 
-        // Ground warrior falling sideways & fading cleanly
+        // Ground warrior falling sideways with subtle ascending Warcraft III spirit wisp!
         float fallAngle = d.FacingX * MathF.Min(1.35f, t * 3.8f);
         if (sprites.TryGet(d.SpriteKey, out var uTex))
         {
             float sc = d.Size / uTex.Width;
             batch.Draw(new TextureRegion(uTex), d.Position + new Vector2(0, t * 6f), new Color(195, 165, 155, alpha), fallAngle,
                 new Vector2(uTex.Width * 0.5f, uTex.Height * 0.5f), new Vector2(sc), d.FacingX < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, depth);
+        }
+        if (t is > 0.1f and < 0.92f)
+        {
+            int spiritA = (int)((1f - t) * 145f);
+            var spPos = d.Position + new Vector2(MathF.Sin(t * 9f) * 5f, -t * 34f);
+            batch.FillCircle(spPos, 5.5f * (1f - t * 0.4f), new Color(172, 232, 255, spiritA), depth + 0.0002f);
+            batch.FillCircle(spPos + new Vector2(0, -3), 2.8f, new Color(245, 252, 255, spiritA), depth + 0.0003f);
         }
     }
 
@@ -258,28 +265,31 @@ public sealed class EntityRenderer
             }
         }
 
-        // Attack lunge (melee) or cannon recoil (ranged/siege)!
+        // Attack lunge (melee) or cannon recoil (ranged/siege) + smooth squash/stretch!
         Vector2 animOffset = Vector2.Zero;
         if (u.AttackAnimTimer > 0f)
         {
             float k = MathF.Sin(u.AttackAnimTimer * MathF.PI);
             if (def.ProjectileKind == 0)
             {
-                animOffset = u.AttackAimDir * (k * 8.5f);
-                rot += u.FacingX * k * 0.22f;
+                animOffset = u.AttackAimDir * (k * 9.5f);
+                rot += u.FacingX * k * 0.25f;
+                sx += k * 0.08f;
+                sy -= k * 0.05f;
             }
             else if (def.ProjectileKind is 2 or 8)
             {
-                animOffset = -u.AttackAimDir * (k * 5.0f); // cannon recoil kickback!
-                sx += k * 0.08f;
+                animOffset = -u.AttackAimDir * (k * 5.5f); // cannon recoil kickback!
+                sx += k * 0.09f;
             }
             else
             {
-                sy += k * 0.06f;
+                sy += k * 0.07f;
+                sx -= k * 0.04f;
             }
         }
 
-        // Water V-Wake behind Warships OR Dynamic Ground Shadow
+        // Water V-Wake behind Warships OR Dynamic Ground Shadow (flying units cast distant shadow like ref3!)
         if (def.Domain == UnitDomain.Naval)
         {
             float wakePulse = 0.80f + 0.20f * MathF.Sin(phase * 5.2f);
@@ -289,49 +299,62 @@ public sealed class EntityRenderer
                 Vector2 dir = Vector2.Normalize(u.Velocity);
                 Vector2 side = new(-dir.Y, dir.X);
                 Vector2 bow = pos + dir * (def.Radius * 0.85f);
-                Vector2 sternL = pos - dir * (def.Radius * 1.25f) + side * (def.Radius * 0.72f);
-                Vector2 sternR = pos - dir * (def.Radius * 1.25f) - side * (def.Radius * 0.72f);
-                batch.DrawLine(bow, sternL, new Color(224, 252, 248, 130), 2.4f, depth - 0.0007f);
-                batch.DrawLine(bow, sternR, new Color(224, 252, 248, 130), 2.4f, depth - 0.0007f);
+                Vector2 sternL = pos - dir * (def.Radius * 1.35f) + side * (def.Radius * 0.78f);
+                Vector2 sternR = pos - dir * (def.Radius * 1.35f) - side * (def.Radius * 0.78f);
+                batch.DrawLine(bow, sternL, new Color(224, 252, 248, 145), 2.6f, depth - 0.0007f);
+                batch.DrawLine(bow, sternR, new Color(224, 252, 248, 145), 2.6f, depth - 0.0007f);
+                batch.DrawCircle(pos - dir * (def.Radius * 1.1f), def.Radius * 0.55f, new Color(196, 248, 245, 95), 1.4f, depth - 0.0008f);
             }
         }
         else
         {
-            float shOffset = def.Domain == UnitDomain.Air ? 20f : 7f;
-            float shScale = def.Radius * (def.Domain == UnitDomain.Air ? 1.65f : 1.95f);
-            batch.Draw(sprites.SoftShadow, new Rect(pos.X - shScale * 0.5f, pos.Y + shOffset - shScale * 0.35f, shScale, shScale * 0.7f), Color.White, depth - 0.0005f);
+            float shOffset = def.Domain == UnitDomain.Air ? 26f : 7f;
+            float shScale = def.Radius * (def.Domain == UnitDomain.Air ? 1.85f : 2.0f);
+            batch.Draw(sprites.SoftShadow, new Rect(pos.X - shScale * 0.5f + (def.Domain == UnitDomain.Air ? 6f : 0f), pos.Y + shOffset - shScale * 0.35f, shScale, shScale * 0.7f), Color.White, depth - 0.0005f);
         }
 
-        // Hero Prestige Aura or World Boss Menace Aura (Batara Kala / Naga Erau!)
+        // Warcraft III Ornate Rotating Ground Hero Aura Sigil OR World Boss Menace Aura (ref3/ref4!)
         if (u.IsHero)
         {
-            float auraR = def.Radius * 1.48f + MathF.Sin(phase * 3.8f) * 2.2f;
-            batch.Draw(sprites.GlowDisc, new Rect(pos.X - auraR, pos.Y - auraR, auraR * 2, auraR * 2), new Color(255, 214, 76, 65), depth - 0.0004f);
-            batch.DrawCircle(pos + new Vector2(0, 3), auraR, new Color(255, 218, 84, 195), 2f, depth - 0.0003f);
+            DrawHeroGroundSigil(batch, pos + new Vector2(0, 4), def.Radius * 1.68f, banner, time + u.Id * 0.4f, depth - 0.0004f, sprites);
         }
         else if (def.Role == UnitRole.WorldBoss)
         {
             bool isNaga = u.TypeId == UnitTypeId.NagaErau;
-            float auraR = def.Radius * 1.72f + MathF.Sin(phase * 4.5f) * 4f;
-            Color glowC = isNaga ? new Color(36, 238, 178, 130) : new Color(196, 56, 255, 130);
-            Color ringC = isNaga ? new Color(118, 255, 208, 225) : new Color(255, 96, 62, 225);
-            batch.Draw(sprites.GlowDisc, new Rect(pos.X - auraR, pos.Y - auraR, auraR * 2, auraR * 2), glowC, depth - 0.0004f);
-            batch.DrawCircle(pos, auraR, ringC, 2.8f, depth - 0.0003f);
+            float auraR = def.Radius * 1.88f + MathF.Sin(phase * 4.5f) * 4f;
+            Color glowC = isNaga ? new Color(36, 238, 178, 145) : new Color(204, 56, 255, 145);
+            Color ringC = isNaga ? new Color(118, 255, 208, 235) : new Color(255, 96, 62, 235);
+            batch.Draw(sprites.GlowDisc, new Rect(pos.X - auraR, pos.Y - auraR * 0.78f, auraR * 2, auraR * 1.56f), glowC, depth - 0.0004f);
+            DrawHeroGroundSigil(batch, pos + new Vector2(0, 5), auraR, ringC, -time * 1.25f, depth - 0.0003f, sprites);
         }
 
         // Selection Ring or Crisp Team Circle
         if (u.Selected)
         {
             float selP = 1f + MathF.Sin(time * 7f) * 0.04f;
-            batch.DrawCircle(pos + new Vector2(0, 3), def.Radius * 1.22f * selP, new Color(84, 252, 158, 245), 2.4f, depth - 0.0002f);
+            batch.DrawCircle(pos + new Vector2(0, 3), def.Radius * 1.24f * selP, new Color(84, 252, 158, 245), 2.5f, depth - 0.0002f);
         }
         else
         {
-            batch.DrawCircle(pos + new Vector2(0, 4), def.Radius * 0.90f, banner.WithAlpha((byte)160), 1.5f, depth - 0.0002f);
+            batch.DrawCircle(pos + new Vector2(0, 4), def.Radius * 0.90f, banner.WithAlpha((byte)165), 1.6f, depth - 0.0002f);
         }
 
+        // Ascending Warcraft III Emerald-Gold Healing & Warcry Buff Flame Wisps (exact ref2 aesthetic!)
         if (u.BuffTimer > 0f)
-            batch.DrawCircle(pos, def.Radius * 1.38f, new Color(255, 226, 98, 190), 1.8f, depth - 0.0001f);
+        {
+            float buffR = def.Radius * 1.38f;
+            batch.Draw(sprites.GlowDisc, new Rect(pos.X - buffR, pos.Y - buffR * 0.8f, buffR * 2f, buffR * 1.6f), new Color(86, 255, 132, 82), depth - 0.00015f);
+            batch.DrawCircle(pos + new Vector2(0, 3), buffR, new Color(132, 255, 148, 195), 1.8f, depth - 0.0001f);
+            for (int w = 0; w < 5; w++)
+            {
+                float wf = (time * 1.55f + w * 0.20f + u.Id * 0.17f) % 1f;
+                float wang = w * 1.256f + time * 3.2f;
+                var wp = pos + new Vector2(MathF.Cos(wang) * (def.Radius * 0.78f), 4f - wf * 34f);
+                int wa = (int)((1f - wf) * 230f);
+                batch.FillCircle(wp, 4.4f * (1f - wf * 0.55f), new Color(78, 248, 126, wa), depth + 0.00025f);
+                batch.FillCircle(wp + new Vector2(0, -1.5f), 2.2f * (1f - wf * 0.5f), new Color(242, 255, 168, wa), depth + 0.00028f);
+            }
+        }
 
         float spriteSize = def.Role switch
         {
@@ -375,6 +398,15 @@ public sealed class EntityRenderer
             batch.FillCircle(pos + new Vector2(-15, bob - spriteSize * 0.52f), 8.5f, new Color(24, 18, 12, 238), depth + 0.0003f);
             batch.DrawCircle(pos + new Vector2(-15, bob - spriteSize * 0.52f), 8.5f, new Color(252, 208, 76), 1.5f, depth + 0.0004f);
             batch.DrawString(BitmapFont.Default, u.Level.ToString(), pos + new Vector2(-18, bob - spriteSize * 0.52f - 4f), new Color(255, 236, 142), 1f, depth + 0.0005f);
+
+            // Orbiting golden/emerald hero spirit motes circling above the aura (ref4 Blood Mage feel!)
+            for (int m = 0; m < 3; m++)
+            {
+                float mang = time * 2.4f + m * (MathF.PI * 2f / 3f);
+                var mp = drawCenter + new Vector2(MathF.Cos(mang) * 20f, MathF.Sin(mang) * 10f - 10f);
+                batch.Draw(sprites.GlowDisc, new Rect(mp.X - 7, mp.Y - 7, 14, 14), new Color(255, 212, 86, 130), depth + 0.00035f);
+                batch.FillCircle(mp, 2.3f, new Color(255, 248, 196, 235), depth + 0.00038f);
+            }
         }
         else if (def.Role == UnitRole.WorldBoss)
         {
@@ -479,6 +511,40 @@ public sealed class EntityRenderer
                 batch.FillCircle(p.Position, 2.8f, new Color(255, 248, 192), 0.975f);
                 break;
             }
+        }
+    }
+
+    private static void DrawHeroGroundSigil(SpriteBatch batch, Vector2 center, float radius, Color accent, float time, float depth, SpriteAtlasLoader sprites)
+    {
+        // Isometric perspective oval radial aura + counter-rotating Warcraft III rune arcs!
+        float pulse = 1f + MathF.Sin(time * 3.8f) * 0.05f;
+        float rx = radius * pulse;
+        float ry = rx * 0.66f;
+
+        batch.Draw(sprites.GlowDisc, new Rect(center.X - rx * 1.15f, center.Y - ry * 1.15f, rx * 2.3f, ry * 2.3f),
+            new Color(255, 214, 82, 84), depth);
+
+        Color gold = new Color(255, 224, 108, 215);
+        Color accentRing = accent.WithAlpha((byte)205);
+
+        // Outer rotating 6-arc rune ring
+        const int arcs = 6;
+        for (int a = 0; a < arcs; a++)
+        {
+            float a0 = time * 1.15f + a * (MathF.PI * 2f / arcs);
+            float a1 = a0 + 0.68f;
+            float am = (a0 + a1) * 0.5f;
+            var p0 = center + new Vector2(MathF.Cos(a0) * rx, MathF.Sin(a0) * ry);
+            var pm = center + new Vector2(MathF.Cos(am) * rx, MathF.Sin(am) * ry);
+            var p1 = center + new Vector2(MathF.Cos(a1) * rx, MathF.Sin(a1) * ry);
+            batch.DrawLine(p0, pm, gold, 2.2f, depth + 0.00005f);
+            batch.DrawLine(pm, p1, gold, 2.2f, depth + 0.00005f);
+
+            // Inner counter-rotating faction-colored rune ticks
+            float ia = -time * 1.55f + a * (MathF.PI * 2f / arcs);
+            var inner0 = center + new Vector2(MathF.Cos(ia) * (rx * 0.68f), MathF.Sin(ia) * (ry * 0.68f));
+            var inner1 = center + new Vector2(MathF.Cos(ia + 0.35f) * (rx * 0.82f), MathF.Sin(ia + 0.35f) * (ry * 0.82f));
+            batch.DrawLine(inner0, inner1, accentRing, 1.8f, depth + 0.00006f);
         }
     }
 

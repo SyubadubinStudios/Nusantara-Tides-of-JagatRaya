@@ -66,10 +66,11 @@
   - **Retakan Jagat Raya (Dimensional Rifts)** open across islands, unleashing Mythic Guardians (*Garuda Purba*, *Naga Besukih*, *Buto Ijo*, *Genderuwo Agung*, *Harimau Jadi-Jadian*, *Banaspati*) and relic drops.
   - **Day-Night Cycle + Blitz.Net Deferred 2D HDR Lighting**: Pendopo torches, Candi Penjaga braziers, Hero auras, and Rift vortices glow dynamically at dusk and mystic night.
   - **Monsoon Winds (*Angin Muson*)**: Rotating tropical wind currents accelerate sailing warships moving downwind by up to +32%.
-- **Warcraft II Painterly Graphics, Animations & VFX Overhaul (v2.0)**:
-  - Pre-baked `32×32` painterly pixel-art terrain textures (`TerrainTileAtlas`) with **4-frame animated ocean caustics**, **Edges16 organic shoreline beaches & animated breaking surf foam**, swaying rainforest canopies, and Subak rice terraces.
-  - Multi-phase Warcraft II unit & ship animations: idle breathing, rhythmic march bob & torso sway, flying wing-beats with altitude shadows, warship ocean pitch & V-shaped bow wakes, melee lunge + curved Keris/Mandau slash arcs, cannon recoil + muzzle flashes, burning flames & smoke plumes on injured buildings, and falling/sinking death wreckage!
-  - Oriented flaming arrows, parabolic arcing Lantaka cannonballs, **Kapal Api Melayu** blazing naphtha streams, jagged golden lightning bolts, expanding shockwave rings, camera screen shake, and ambient drifting tropical fireflies!
+- **Warcraft III-Inspired Visual, Animation, VFX & HUD Remaster (v2.1)**:
+  - **Seamless Domain-Warped Splatted Archipelago Terrain** (`TerrainRenderer`): Zero blocky tile edges — organic curved sandy shorelines with wet-earth banks & breaking white surf foam, translucent ocean depths, sunlit Subak rice terraces, mossy Borobudur temple flagstones with creeping grass, and **8 Rodin-painted environment doodads** (swaying Banyan & Palm rainforest groves, Gold Mines, Rice Waterwheels, Coastal Boulders in lapping surf, burning Candi Torch Obelisks, Borobudur Shrines & Dupa Altars).
+  - **Hand-Painted Indonesian Archipelago War Map** (`campaign-map-nusantara.png`): Museum-grade cartographic illustration crafted via Rodin MCP (GPT Image Flare) with golden Garuda corner frames, Majapahit compass rose, and 11 interactive Act medallions spanning Sumatra (Lake Toba & Sriwijaya), Java, Mount Bromo, Southern Sea, Bali, Kalimantan, Sulawesi, Maluku, and Raja Ampat.
+  - **Warcraft III Spell VFX & Multi-Phase Animations**: Painterly translucent rising **Flame Strike / Solar Judgment / Rift / Tidal Spell Pillars** with helical energy ribbons, persistent scorch craters & arcane ground decals, ornate counter-rotating **Hero Ground Aura Sigils**, ascending emerald-gold healing flames on buffed troops, slanting tropical monsoon rain with ground puddle splash ripples, curved melee slash arcs, cannon recoil & arcing shells, falling spirit wisps, and balanced HDR 2D lighting!
+  - **Warcraft III Tactical HUD Upgrades**: Top-center clickable **Sun/Moon Celestial Day-Night Clock Medallion**, top-left **Hero Quick-Select Portrait Column** with live HP/MP & Level badges, numeric HP/MP beneath the framed portrait, and a sculpted **2×3 Pusaka Relic Inventory Grid**!
 - **All 4 Major Expansions — 100% Playable (7 Playable Factions, 11 Campaign Acts, 14 Heroes, 2 World Bosses)**:
   - **EXP-01 — Rise of Sriwijaya** (*Act VIII*, `Sriwijaya` Faction): *Dapunta Hyang*, *Kapal Api Melayu* (blazing Fire-Ship), *Kapal Borobudur*, *Laksamana Sriwijaya*, and Musi River Delta map.
   - **EXP-02 — Kingdom of Borneo** (*Act IX*, `KutaiBorneo` Faction): *Maharaja Mulawarman*, *Ksatria Yupa*, *Perahu Mahakam*, *Pawang Sungai*, *Yupa Emas* relic, and **World Boss Naga Erau**!
@@ -83,15 +84,15 @@
 
 ## Download & Install (Windows, Linux & macOS)
 
-Pre-built **self-contained** packages (no .NET runtime required!) with platform installers are published on [**GitHub Releases (`v2.0.0`)**](https://github.com/SyubadubinStudios/Nusantara-Tides-of-JagatRaya/releases/tag/v2.0.0):
+Pre-built **self-contained** packages (no .NET runtime required!) with platform installers are published on [**GitHub Releases (`v2.1.0`)**](https://github.com/SyubadubinStudios/Nusantara-Tides-of-JagatRaya/releases/tag/v2.1.0):
 
 | Platform | Architecture | Download Package | How to Install & Play |
 |---|---|---|---|
-| **Windows 10 / 11** | `x64` | [`Nusantara-Tides-of-JagatRaya-v2.0.0-win-x64.zip`](https://github.com/SyubadubinStudios/Nusantara-Tides-of-JagatRaya/releases/download/v2.0.0/Nusantara-Tides-of-JagatRaya-v2.0.0-win-x64.zip) | Extract and double-click `Install-Nusantara.cmd` (creates Start Menu & Desktop shortcuts), or launch `Nusantara.Desktop.exe` directly |
-| **Linux** | `x64` | [`Nusantara-Tides-of-JagatRaya-v2.0.0-linux-x64.tar.gz`](https://github.com/SyubadubinStudios/Nusantara-Tides-of-JagatRaya/releases/download/v2.0.0/Nusantara-Tides-of-JagatRaya-v2.0.0-linux-x64.tar.gz) | `tar -xzf *.tar.gz && cd Nusantara-* && bash install-linux.sh` (installs FreeDesktop launcher) |
-| **macOS (Apple Silicon)** | `arm64` (M1–M4) | [`Nusantara-Tides-of-JagatRaya-v2.0.0-osx-arm64.tar.gz`](https://github.com/SyubadubinStudios/Nusantara-Tides-of-JagatRaya/releases/download/v2.0.0/Nusantara-Tides-of-JagatRaya-v2.0.0-osx-arm64.tar.gz) | `tar -xzf *.tar.gz && cd Nusantara-* && bash install-macos.sh` (creates `~/Applications/Nusantara Tides of Jagat Raya.app`) |
-| **macOS (Intel)** | `x64` | [`Nusantara-Tides-of-JagatRaya-v2.0.0-osx-x64.tar.gz`](https://github.com/SyubadubinStudios/Nusantara-Tides-of-JagatRaya/releases/download/v2.0.0/Nusantara-Tides-of-JagatRaya-v2.0.0-osx-x64.tar.gz) | `tar -xzf *.tar.gz && cd Nusantara-* && bash install-macos.sh` (creates `.app` bundle) |
-| **Checksums** | All | [`SHA256SUMS.txt`](https://github.com/SyubadubinStudios/Nusantara-Tides-of-JagatRaya/releases/download/v2.0.0/SHA256SUMS.txt) | Verify package integrity via SHA-256 |
+| **Windows 10 / 11** | `x64` | [`Nusantara-Tides-of-JagatRaya-v2.1.0-win-x64.zip`](https://github.com/SyubadubinStudios/Nusantara-Tides-of-JagatRaya/releases/download/v2.1.0/Nusantara-Tides-of-JagatRaya-v2.1.0-win-x64.zip) | Extract and double-click `Install-Nusantara.cmd` (creates Start Menu & Desktop shortcuts), or launch `Nusantara.Desktop.exe` directly |
+| **Linux** | `x64` | [`Nusantara-Tides-of-JagatRaya-v2.1.0-linux-x64.tar.gz`](https://github.com/SyubadubinStudios/Nusantara-Tides-of-JagatRaya/releases/download/v2.1.0/Nusantara-Tides-of-JagatRaya-v2.1.0-linux-x64.tar.gz) | `tar -xzf *.tar.gz && cd Nusantara-* && bash install-linux.sh` (installs FreeDesktop launcher) |
+| **macOS (Apple Silicon)** | `arm64` (M1–M4) | [`Nusantara-Tides-of-JagatRaya-v2.1.0-osx-arm64.tar.gz`](https://github.com/SyubadubinStudios/Nusantara-Tides-of-JagatRaya/releases/download/v2.1.0/Nusantara-Tides-of-JagatRaya-v2.1.0-osx-arm64.tar.gz) | `tar -xzf *.tar.gz && cd Nusantara-* && bash install-macos.sh` (creates `~/Applications/Nusantara Tides of Jagat Raya.app`) |
+| **macOS (Intel)** | `x64` | [`Nusantara-Tides-of-JagatRaya-v2.1.0-osx-x64.tar.gz`](https://github.com/SyubadubinStudios/Nusantara-Tides-of-JagatRaya/releases/download/v2.1.0/Nusantara-Tides-of-JagatRaya-v2.1.0-osx-x64.tar.gz) | `tar -xzf *.tar.gz && cd Nusantara-* && bash install-macos.sh` (creates `.app` bundle) |
+| **Checksums** | All | [`SHA256SUMS.txt`](https://github.com/SyubadubinStudios/Nusantara-Tides-of-JagatRaya/releases/download/v2.1.0/SHA256SUMS.txt) | Verify package integrity via SHA-256 |
 
 ---
 

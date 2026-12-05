@@ -71,12 +71,12 @@ See **[social-media-kit.md](social-media-kit.md)** for complete copy-paste bilin
 
 | Field | Detail |
 |---|---|
-| **Title** | Nusantara: Tides of Jagat Raya (Complete Expansions Edition v2.0.0) |
-| **Genre** | 2D Epic Real-Time Strategy (Warcraft II-Inspired) |
+| **Title** | Nusantara: Tides of Jagat Raya (Visual Remaster & Complete Expansions v2.1.0) |
+| **Genre** | 2D Epic Real-Time Strategy (Warcraft II/III-Inspired) |
 | **Creator / Studio** | Ariana Mischa Fadhila — **Syubadubin Studios** |
 | **Platforms** | Windows (`x64`), Linux (`x64`), macOS (`arm64` Apple Silicon & `x64` Intel) |
 | **Tech Stack** | `.NET 10`, `Avalonia UI 11.3`, `Blitz.Net 1.0`, `OpenAL Soft` |
-| **Content Scale** | 7 Playable Factions, 11 Campaign Acts (4 Complete Expansions), 14 Heroes, 2 World Bosses (*Batara Kala* & *Naga Erau*), 56 Units/Warships, 8 Pusaka Artifacts, Interactive Archipelago Map Editor |
-| **Performance** | 500–1,000 simultaneous units verified at **8.14 ms/tick** (`Release` benchmark) |
+| **Content Scale** | 7 Playable Factions, 11 Campaign Acts (4 Complete Expansions), 14 Heroes, 2 World Bosses (*Batara Kala* & *Naga Erau*), 56 Units/Warships, 8 Pusaka Artifacts, Painted Campaign War Map, Interactive Archipelago Map Editor |
+| **Performance** | 500–1,000 simultaneous units verified at **8.14 ms/tick** (`Release` benchmark); 390+ FPS live rendering |
 | **Languages** | Bahasa Indonesia & English (instant in-game toggle) |
-| **Download** | [GitHub Releases (`v2.0.0`)](https://github.com/SyubadubinStudios/Nusantara-Tides-of-JagatRaya/releases/tag/v2.0.0) |
+| **Download** | [GitHub Releases (`v2.1.0`)](https://github.com/SyubadubinStudios/Nusantara-Tides-of-JagatRaya/releases/tag/v2.1.0) |

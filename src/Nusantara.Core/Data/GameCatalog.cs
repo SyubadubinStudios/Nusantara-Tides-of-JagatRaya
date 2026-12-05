@@ -1026,7 +1026,7 @@ public static class GameCatalog
             new("Bangun pasukan dan hancurkan markas Legiun Kegelapan atau kuasai 2 Candi Wilayah.",
                 "Build your army and destroy the Dark Legion stronghold or capture 2 Territory Shrines."),
             MapTheme.JawaMajapahit, FactionId.SuryaNusantara, FactionId.LeakRangda, null,
-            UnitTypeId.HeroGajahMada, UnitTypeId.HeroRangda, false, 101, 96, 0.35f, 0.68f, 2, true));
+            UnitTypeId.HeroGajahMada, UnitTypeId.HeroRangda, false, 101, 96, 0.27f, 0.70f, 2, true));
 
         CampaignActs.Add(new CampaignActDef(
             2,
@@ -1037,7 +1037,7 @@ public static class GameCatalog
             new("Dominasi lautan, kuasai 3 Candi Kepulauan, dan kalahkan armada musuh.",
                 "Dominate the seas, seize 3 Island Shrines, and sink the enemy stronghold."),
             MapTheme.SelatMalaka, FactionId.SuryaNusantara, FactionId.LautSelatan, null,
-            UnitTypeId.HeroGajahMada, UnitTypeId.HeroNyiBlorong, false, 202, 104, 0.22f, 0.44f, 3, true));
+            UnitTypeId.HeroGajahMada, UnitTypeId.HeroNyiBlorong, false, 202, 104, 0.25f, 0.34f, 3, true));
 
         CampaignActs.Add(new CampaignActDef(
             3,
@@ -1048,7 +1048,7 @@ public static class GameCatalog
             new("Pertahankan pesisir Jawa bersama Si Pitung & Gatotkaca, lalu patahkan invasi Laut Selatan.",
                 "Defend the southern coast with Gatotkaca and shatter the Southern Sea beachhead."),
             MapTheme.LautSelatan, FactionId.SuryaNusantara, FactionId.LautSelatan, null,
-            UnitTypeId.HeroGatotkaca, UnitTypeId.HeroNyaiRoroKidul, false, 303, 104, 0.43f, 0.78f, 3, true));
+            UnitTypeId.HeroGatotkaca, UnitTypeId.HeroNyaiRoroKidul, false, 303, 104, 0.38f, 0.86f, 3, true));
 
         CampaignActs.Add(new CampaignActDef(
             4,
@@ -1059,7 +1059,7 @@ public static class GameCatalog
             new("Bersihkan sarang Kuil Rangda dan taklukkan Ratu Rangda.",
                 "Purge the Temples of Rangda and vanquish Queen Rangda."),
             MapTheme.PulauBali, FactionId.SuryaNusantara, FactionId.LeakRangda, null,
-            UnitTypeId.HeroSiPitung, UnitTypeId.HeroRangda, false, 404, 96, 0.56f, 0.73f, 3, true));
+            UnitTypeId.HeroSiPitung, UnitTypeId.HeroRangda, false, 404, 96, 0.50f, 0.74f, 3, true));
 
         CampaignActs.Add(new CampaignActDef(
             5,
@@ -1070,7 +1070,7 @@ public static class GameCatalog
             new("Kuasai 3 Candi Wilayah atau hancurkan benteng musuh di kepulauan timur.",
                 "Control 3 Territory Shrines or destroy the hostile fortresses across the eastern islands."),
             MapTheme.RajaAmpatKalimantan, FactionId.AliansiHutan, FactionId.LautSelatan, FactionId.LeakRangda,
-            UnitTypeId.HeroPanglimaDayak, UnitTypeId.HeroNyaiRoroKidul, false, 505, 112, 0.69f, 0.42f, 3, true));
+            UnitTypeId.HeroPanglimaDayak, UnitTypeId.HeroNyaiRoroKidul, false, 505, 112, 0.58f, 0.49f, 3, true));
 
         CampaignActs.Add(new CampaignActDef(
             6,
@@ -1081,7 +1081,7 @@ public static class GameCatalog
             new("Tutup Candi Retakan dan hancurkan benteng penjaga Gerbang Alam Roh.",
                 "Seal the Rift Monoliths and shatter the garrison defending the Spirit Gate."),
             MapTheme.KalderaBromo, FactionId.SuryaNusantara, FactionId.LeakRangda, FactionId.LautSelatan,
-            UnitTypeId.HeroGajahMada, UnitTypeId.HeroRangda, false, 606, 104, 0.48f, 0.54f, 3, true));
+            UnitTypeId.HeroGajahMada, UnitTypeId.HeroRangda, false, 606, 104, 0.38f, 0.67f, 3, true));
 
         CampaignActs.Add(new CampaignActDef(
             7,
@@ -1092,7 +1092,7 @@ public static class GameCatalog
             new("Kalahkan Bos Dunia BATARA KALA dan hancurkan Candi Retakan utama!",
                 "Slay the World Boss BATARA KALA and shatter the Prime Rift Citadel!"),
             MapTheme.SinggasanaJagatRaya, FactionId.SuryaNusantara, FactionId.LeakRangda, FactionId.LautSelatan,
-            UnitTypeId.HeroGatotkaca, UnitTypeId.HeroNyaiRoroKidul, true, 707, 112, 0.84f, 0.56f, 4, false));
+            UnitTypeId.HeroGatotkaca, UnitTypeId.HeroNyaiRoroKidul, true, 707, 112, 0.88f, 0.38f, 4, false));
 
         // === EXPANSION PLAYABLE CAMPAIGN ACTS (ACTS 8–11) ===
         CampaignActs.Add(new CampaignActDef(
@@ -1104,7 +1104,7 @@ public static class GameCatalog
             new("Luncurkan armada Kapal Api Melayu, kuasai 3 Candi Selat, dan hancurkan benteng Laut Selatan.",
                 "Deploy Malay Fire-Ships, seize 3 Strait Shrines, and destroy the Southern Sea stronghold."),
             MapTheme.SungaiMusiSriwijaya, FactionId.Sriwijaya, FactionId.LautSelatan, null,
-            UnitTypeId.HeroDapuntaHyang, UnitTypeId.HeroNyiBlorong, false, 808, 108, 0.15f, 0.30f, 3, true));
+            UnitTypeId.HeroDapuntaHyang, UnitTypeId.HeroNyiBlorong, false, 808, 108, 0.21f, 0.51f, 3, true));
 
         CampaignActs.Add(new CampaignActDef(
             9,
@@ -1115,7 +1115,7 @@ public static class GameCatalog
             new("Kalahkan Bos Dunia NAGA ERAU dan bersihkan markas musuh di tepi Mahakam!",
                 "Vanquish World Boss NAGA ERAU and secure the Mahakam River basin!"),
             MapTheme.SungaiMahakamBorneo, FactionId.KutaiBorneo, FactionId.LeakRangda, null,
-            UnitTypeId.HeroMulawarman, UnitTypeId.HeroRangda, true, 909, 108, 0.50f, 0.28f, 3, false));
+            UnitTypeId.HeroMulawarman, UnitTypeId.HeroRangda, true, 909, 108, 0.44f, 0.35f, 3, false));
 
         CampaignActs.Add(new CampaignActDef(
             10,
@@ -1126,7 +1126,7 @@ public static class GameCatalog
             new("Kuasai 3 Candi Kepulauan Rempah atau hancurkan benteng penyerbu di Laut Banda.",
                 "Control 3 Spice Archipelago Shrines or shatter the invading strongholds across the Banda Sea."),
             MapTheme.KepulauanMalukuRempah, FactionId.MalukuTimur, FactionId.LautSelatan, FactionId.LeakRangda,
-            UnitTypeId.HeroSultanBaabullah, UnitTypeId.HeroNyaiRoroKidul, false, 1010, 108, 0.88f, 0.34f, 3, true));
+            UnitTypeId.HeroSultanBaabullah, UnitTypeId.HeroNyaiRoroKidul, false, 1010, 108, 0.74f, 0.47f, 3, true));
 
         CampaignActs.Add(new CampaignActDef(
             11,
@@ -1137,7 +1137,7 @@ public static class GameCatalog
             new("Taklukkan BATARA KALA & NAGA ERAU di Pulau Samosir untuk kemenangan abadi Nusantara!",
                 "Slay BATARA KALA & NAGA ERAU at Samosir Island for eternal Nusantara victory!"),
             MapTheme.DanauTobaLegenda, FactionId.SuryaNusantara, FactionId.LeakRangda, FactionId.LautSelatan,
-            UnitTypeId.HeroHayamWuruk, UnitTypeId.HeroRangda, true, 1111, 116, 0.11f, 0.17f, 4, false));
+            UnitTypeId.HeroHayamWuruk, UnitTypeId.HeroRangda, true, 1111, 116, 0.11f, 0.27f, 4, false));
     }
 
     private static void InitExpansions()
