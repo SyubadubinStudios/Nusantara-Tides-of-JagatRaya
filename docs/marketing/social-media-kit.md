@@ -7,12 +7,12 @@
 
 ## 1. Instagram Feed / Carousel Post (Bahasa Indonesia)
 
-**Visual Carousel Order:**
-1. `docs/marketing/images/promo-square-instagram.png` (Cover Poster)
-2. `docs/images/04-gameplay-stronghold-hud.png` (Gameplay Siang + Kapal Api Melayu)
-3. `docs/images/05-gameplay-night-batara-kala.png` (Pertempuran Malam HDR 2D vs Batara Kala & Naga Erau)
-4. `docs/images/02-campaign-map.png` (Peta 11 Babak + 4 Ekspansi)
-5. `docs/images/07-map-editor.png` (Editor Peta Kepulauan Interaktif)
+**Visual Carousel Order (Ready-to-Post Branded Slides with Text & Real In-Game Screenshots!):**
+1. `docs/marketing/images/promo-titled-square-id.png` (Cover Poster Berjudul Bahasa Indonesia)
+2. `docs/marketing/images/card-01-ingame-naval-warfare.png` (Kartu Gameplay Siang + Kapal Api Melayu & Pantai Warcraft II)
+3. `docs/marketing/images/card-02-ingame-night-bosses.png` (Kartu Gameplay Malam HDR 2D vs Batara Kala & Naga Erau)
+4. `docs/marketing/images/card-03-ingame-expansions-editor.png` (Kartu 4 Ekspansi, 11 Babak, Skill Tree & Editor Peta)
+5. `docs/marketing/screenshots/01-title-screen.png` (Tangkapan Layar Utama Asli)
 
 **Caption:**
 > ⚔️ **NUSANTARA: TIDES OF JAGAT RAYA v2.0 — RESMI DIRILIS!** 🌊🔥
@@ -45,7 +45,7 @@
 
 ## 2. X / Twitter Launch Thread (English)
 
-**Visual:** `docs/marketing/images/promo-widescreen-expansions.png`
+**Visual:** `docs/marketing/images/promo-titled-widescreen-en.png` *(or `docs/marketing/images/card-04-youtube-gameplay-banner.png` with live gameplay insets!)*
 
 **Tweet 1/4:**
 > ⚔️ Introducing **Nusantara: Tides of Jagat Raya v2.0** — an epic 2D Real-Time Strategy game inspired by *Warcraft II: Tides of Darkness*, set entirely across ancient Indonesian kingdoms & mythology!
@@ -84,7 +84,7 @@
 
 ## 3. TikTok / Instagram Reels / YouTube Shorts (30s Video Script)
 
-**Cover Visual:** `docs/marketing/images/promo-vertical-reels-tiktok.png`
+**Cover Visual:** `docs/marketing/images/promo-titled-vertical-stories.png` *(clean textless version: `promo-vertical-reels-tiktok.png`)*
 
 | Time | Visual / Footage | Text Overlay (ID / EN) | Audio Cue |
 |---|---|---|---|
@@ -98,7 +98,7 @@
 
 ## 4. LinkedIn Announcement (Engineering & Studio Showcase — EN/ID)
 
-**Visual:** `docs/marketing/images/promo-widescreen-expansions.png`
+**Visual:** `docs/marketing/images/card-04-youtube-gameplay-banner.png` *(combines Rodin artwork + 2 live gameplay screenshots + 7 faction crests!)*
 
 > Proud to launch **Nusantara: Tides of Jagat Raya v2.0 (Complete Expansions Edition)** — created by **Ariana Mischa Fadhila** of **Syubadubin Studios**!
 >
